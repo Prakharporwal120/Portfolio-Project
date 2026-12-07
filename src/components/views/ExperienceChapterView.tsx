@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { EXPERIENCES, TabId } from '../../data/portfolio';
 import { EDITORIAL_EASE } from '../Reveal';
+import { ExperienceStageMedia } from '../ExperienceStageMedia';
 import { ChapterPager } from './ChapterPager';
 
 interface ExperienceChapterViewProps {
@@ -97,27 +98,8 @@ export function ExperienceChapterView({ onNavigate }: ExperienceChapterViewProps
             className="grid grid-cols-1 items-center gap-10 border border-[#B69A70]/35 bg-[#29231F] p-6 sm:p-10 lg:grid-cols-12 lg:gap-14"
           >
             <div className="lg:col-span-7">
-              <div
-                data-cursor="image"
-                className="overflow-hidden border border-[#B69A70]/40 bg-[#1B1714] p-2.5"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#15110E]">
-                  {current.isPortrait && (
-                    <img
-                      src={current.image}
-                      alt=""
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl"
-                    />
-                  )}
-                  <img
-                    src={current.image}
-                    alt={current.imageAlt}
-                    className={`relative z-10 h-full w-full transition-transform duration-700 hover:scale-[1.03] ${
-                      current.isPortrait ? 'object-contain' : 'object-cover'
-                    }`}
-                  />
-                </div>
+              <div className="overflow-hidden border border-[#B69A70]/40 bg-[#1B1714] p-2.5">
+                <ExperienceStageMedia item={current} aspectClass="aspect-[4/3]" />
               </div>
             </div>
 

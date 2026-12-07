@@ -13,6 +13,11 @@ export interface NavItem {
   subtitle: string;
 }
 
+export interface ExperienceGalleryPhoto {
+  src: string;
+  alt: string;
+}
+
 export interface ExperienceItem {
   id: string;
   numeral: string;
@@ -22,6 +27,7 @@ export interface ExperienceItem {
   image: string;
   imageAlt: string;
   isPortrait?: boolean;
+  gallery?: ExperienceGalleryPhoto[];
   responsibilities: string[];
 }
 
@@ -130,9 +136,22 @@ export const EXPERIENCES: ExperienceItem[] = [
     numeral: 'IV',
     title: 'Concerts, Conclaves & Cultural Events',
     role: 'Event Assistant',
-    image: '/images/exp-cultural.jpg',
-    imageAlt: 'Outdoor concert stage setup with LED backdrop, lighting truss, and stage drapery',
-    isPortrait: true,
+    image: '/images/concert-1.jpg',
+    imageAlt: 'Live concert stage performance with red spotlighting, LED screens, and crowd energy',
+    gallery: [
+      {
+        src: '/images/concert-1.jpg',
+        alt: 'Live concert performer greeting the audience under red stage lights',
+      },
+      {
+        src: '/images/concert-2.jpg',
+        alt: 'High-energy live concert performance surrounded by red stage smoke and spotlights',
+      },
+      {
+        src: '/images/concert-3.jpg',
+        alt: 'Live concert stage bathed in lavender-blue lighting with crowd cheering',
+      },
+    ],
     responsibilities: [
       'Event setup.',
       'Guest support.',

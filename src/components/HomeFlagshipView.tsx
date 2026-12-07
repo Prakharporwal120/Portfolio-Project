@@ -19,6 +19,7 @@ import {
   TabId,
 } from '../data/portfolio';
 import { Hero } from './Hero';
+import { ExperienceStageMedia } from './ExperienceStageMedia';
 import { EDITORIAL_EASE, EditorialReveal, ImageReveal } from './Reveal';
 
 interface HomeFlagshipViewProps {
@@ -241,25 +242,8 @@ export function HomeFlagshipView({ onNavigate }: HomeFlagshipViewProps) {
               className="grid grid-cols-1 items-center gap-10 border border-[#B69A70]/30 bg-[#211C19] p-5 sm:p-8 lg:grid-cols-12 lg:gap-12"
             >
               <div className="lg:col-span-7">
-                <div
-                  data-cursor="image"
-                  className="relative aspect-[16/10] overflow-hidden border border-[#B69A70]/30 bg-[#171310]"
-                >
-                  {currentLook.isPortrait && (
-                    <img
-                      src={currentLook.image}
-                      alt=""
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl"
-                    />
-                  )}
-                  <img
-                    src={currentLook.image}
-                    alt={currentLook.imageAlt}
-                    className={`relative z-10 h-full w-full transition-transform duration-700 hover:scale-[1.03] ${
-                      currentLook.isPortrait ? 'object-contain' : 'object-cover'
-                    }`}
-                  />
+                <div className="overflow-hidden border border-[#B69A70]/30 bg-[#171310]">
+                  <ExperienceStageMedia item={currentLook} aspectClass="aspect-[16/10]" />
                 </div>
               </div>
 
