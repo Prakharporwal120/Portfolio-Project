@@ -22,9 +22,9 @@ const RESUME_HIGHLIGHTS = [
   },
   {
     icon: Compass,
-    label: 'Event Environments',
-    title: 'Multi-Format Experience',
-    detail: 'Weddings · Live Concerts · Corporate & Expo Events · Cultural Conclaves',
+    label: 'Internship & Events',
+    title: 'Infinity Eventz & Live Events',
+    detail: 'Event Manager Intern · Weddings · Live Concerts · Corporate & Expo Events',
   },
   {
     icon: Sparkles,

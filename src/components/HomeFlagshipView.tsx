@@ -46,7 +46,8 @@ const CHAPTER_DIRECTORY: Array<{
     num: '02',
     title: 'Experience & Execution',
     themeTag: 'Candlelit Espresso Theme',
-    teaser: 'Weddings, Hariharan Ji’s Live Concert, Cultural Conclaves, and Corporate Expos.',
+    teaser:
+      'Infinity Eventz Internship, Weddings, Hariharan Ji’s Live Concert, Cultural Conclaves, and Corporate Expos.',
     toneClass: 'bg-[#211C19] text-[#FFFDF9] border-[#B69A70]/50',
   },
   {
@@ -201,7 +202,7 @@ export function HomeFlagshipView({ onNavigate }: HomeFlagshipViewProps) {
                 </span>
               </div>
               <h2 className="font-serif text-4xl font-normal text-[#FFFDF9] sm:text-5xl lg:text-6xl">
-                Four Worlds of{' '}
+                Five Worlds of{' '}
                 <span className="italic font-light text-[#C9AE82]">Execution</span>
               </h2>
             </div>
@@ -242,20 +243,37 @@ export function HomeFlagshipView({ onNavigate }: HomeFlagshipViewProps) {
               <div className="lg:col-span-7">
                 <div
                   data-cursor="image"
-                  className="aspect-[16/10] overflow-hidden border border-[#B69A70]/30 bg-[#171310]"
+                  className="relative aspect-[16/10] overflow-hidden border border-[#B69A70]/30 bg-[#171310]"
                 >
+                  {currentLook.isPortrait && (
+                    <img
+                      src={currentLook.image}
+                      alt=""
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl"
+                    />
+                  )}
                   <img
                     src={currentLook.image}
                     alt={currentLook.imageAlt}
-                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                    className={`relative z-10 h-full w-full transition-transform duration-700 hover:scale-[1.03] ${
+                      currentLook.isPortrait ? 'object-contain' : 'object-cover'
+                    }`}
                   />
                 </div>
               </div>
 
               <div className="lg:col-span-5">
-                <span className="font-serif text-4xl italic text-[#C9AE82]">
-                  {currentLook.numeral}
-                </span>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="font-serif text-4xl italic text-[#C9AE82]">
+                    {currentLook.numeral}
+                  </span>
+                  {currentLook.badge && (
+                    <span className="border border-[#C9AE82]/60 bg-[#C9AE82]/15 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.22em] text-[#C9AE82]">
+                      {currentLook.badge}
+                    </span>
+                  )}
+                </div>
                 <p className="mt-3 text-[11px] uppercase tracking-[0.24em] text-[#D5C4AE]/75">
                   {currentLook.role}
                 </p>

@@ -49,7 +49,7 @@ export function ExperienceChapterView({ onNavigate }: ExperienceChapterViewProps
         </motion.div>
 
         {/* Interactive Chapter Selector Tabs */}
-        <div className="mb-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {EXPERIENCES.map((exp, idx) => {
             const active = idx === selectedIndex;
             return (
@@ -63,13 +63,19 @@ export function ExperienceChapterView({ onNavigate }: ExperienceChapterViewProps
                     : 'border-[#B69A70]/25 bg-[#26201C]/70 hover:border-[#B69A70]/60 hover:bg-[#2B241F]'
                 }`}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <span className="font-serif text-lg italic text-[#C9AE82]">{exp.numeral}</span>
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                      active ? 'bg-[#C9AE82]' : 'bg-[#B69A70]/30 group-hover:bg-[#B69A70]/70'
-                    }`}
-                  />
+                  {exp.badge ? (
+                    <span className="border border-[#C9AE82]/50 bg-[#C9AE82]/10 px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] text-[#C9AE82]">
+                      {exp.badge}
+                    </span>
+                  ) : (
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full transition-colors ${
+                        active ? 'bg-[#C9AE82]' : 'bg-[#B69A70]/30 group-hover:bg-[#B69A70]/70'
+                      }`}
+                    />
+                  )}
                 </div>
                 <p className="mt-3 font-serif text-xl leading-snug text-[#FFFDF9]">{exp.title}</p>
                 <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-[#D5C4AE]/70">
@@ -95,20 +101,37 @@ export function ExperienceChapterView({ onNavigate }: ExperienceChapterViewProps
                 data-cursor="image"
                 className="overflow-hidden border border-[#B69A70]/40 bg-[#1B1714] p-2.5"
               >
-                <div className="aspect-[4/3] overflow-hidden">
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#15110E]">
+                  {current.isPortrait && (
+                    <img
+                      src={current.image}
+                      alt=""
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl"
+                    />
+                  )}
                   <img
                     src={current.image}
                     alt={current.imageAlt}
-                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                    className={`relative z-10 h-full w-full transition-transform duration-700 hover:scale-[1.03] ${
+                      current.isPortrait ? 'object-contain' : 'object-cover'
+                    }`}
                   />
                 </div>
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <span className="font-serif text-3xl italic text-[#C9AE82]">
-                Chapter {current.numeral}
-              </span>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="font-serif text-3xl italic text-[#C9AE82]">
+                  Chapter {current.numeral}
+                </span>
+                {current.badge && (
+                  <span className="border border-[#C9AE82]/60 bg-[#C9AE82]/15 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.22em] text-[#C9AE82]">
+                    {current.badge}
+                  </span>
+                )}
+              </div>
               <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.26em] text-[#D5C4AE]/80">
                 {current.role}
               </p>

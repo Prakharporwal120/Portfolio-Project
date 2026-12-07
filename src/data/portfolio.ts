@@ -18,8 +18,10 @@ export interface ExperienceItem {
   numeral: string;
   title: string;
   role: string;
+  badge?: string;
   image: string;
   imageAlt: string;
+  isPortrait?: boolean;
   responsibilities: string[];
 }
 
@@ -75,12 +77,29 @@ export const ABOUT_PARAGRAPHS: string[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    id: 'wedding-events',
+    id: 'infinity-eventz',
     numeral: 'I',
+    title: 'Infinity Eventz',
+    role: 'Event Manager Intern',
+    badge: 'Internship',
+    image: '/images/exp-internship.jpg',
+    imageAlt: 'Behind-the-scenes luxury ballroom production setup with warm amber lighting and floral arches',
+    responsibilities: [
+      'Event planning.',
+      'Event coordinating.',
+      'Event executing.',
+      'Vendor management.',
+      'On-ground operations.',
+    ],
+  },
+  {
+    id: 'wedding-events',
+    numeral: 'II',
     title: 'Wedding Events',
     role: 'Event Management Team Member',
     image: '/images/exp-wedding.jpg',
-    imageAlt: 'Candlelit luxury Indian wedding floral table arrangement in ivory and champagne gold',
+    imageAlt: 'Outdoor wedding floral photo frame décor with white roses and brass candle lanterns',
+    isPortrait: true,
     responsibilities: [
       'Assisted in planning and execution of décor.',
       'Hospitality management.',
@@ -91,11 +110,12 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: 'hariharan-concert',
-    numeral: 'II',
+    numeral: 'III',
     title: "Hariharan Ji's Live Concert",
     role: 'Volunteer',
     image: '/images/exp-concert.jpg',
-    imageAlt: 'Warm golden stage lighting inside a classical live concert auditorium',
+    imageAlt: 'Hariharan Ji performing live on stage with concert lighting',
+    isPortrait: true,
     responsibilities: [
       'Supported backstage operations.',
       'Crowd control.',
@@ -106,7 +126,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: 'concerts-conclaves-cultural',
-    numeral: 'III',
+    numeral: 'IV',
     title: 'Concerts, Conclaves & Cultural Events',
     role: 'Event Assistant',
     image: '/images/exp-cultural.jpg',
@@ -120,11 +140,11 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: 'corporate-expo',
-    numeral: 'IV',
+    numeral: 'V',
     title: 'Corporate Events & Expo Events',
     role: 'Event Volunteer',
     image: '/images/exp-corporate.jpg',
-    imageAlt: 'Architectural exhibition pavilion with warm travertine display plinths and soft lighting',
+    imageAlt: 'Corporate and expo stage event with dignitaries and formal presentation',
     responsibilities: [
       'Exhibitor support.',
       'Booth coordination.',
@@ -148,7 +168,7 @@ export const EXPERTISE_AREAS: ExpertiseItem[] = [
       'Coordinating event setup and operational flow',
       'Supporting registration desks and stage-side readiness',
     ],
-    appliedIn: ['Wedding Events', 'Concerts, Conclaves & Cultural Events'],
+    appliedIn: ['Infinity Eventz (Internship)', 'Wedding Events', 'Concerts, Conclaves & Cultural Events'],
   },
   {
     id: 'hospitality',
@@ -176,7 +196,7 @@ export const EXPERTISE_AREAS: ExpertiseItem[] = [
       'Supporting exhibitors and managing booth coordination',
       'Keeping external teams aligned with venue timelines',
     ],
-    appliedIn: ['Wedding Events', 'Corporate Events & Expo Events'],
+    appliedIn: ['Infinity Eventz (Internship)', 'Wedding Events', 'Corporate Events & Expo Events'],
   },
   {
     id: 'time',
@@ -204,7 +224,7 @@ export const EXPERTISE_AREAS: ExpertiseItem[] = [
       'Partnering with backstage and technical coordination teams',
       'Coordinating across volunteer desks and floor zones',
     ],
-    appliedIn: ['Wedding Events', "Hariharan Ji's Live Concert", 'Corporate & Expo Events'],
+    appliedIn: ['Infinity Eventz (Internship)', 'Wedding Events', "Hariharan Ji's Live Concert", 'Corporate & Expo Events'],
   },
   {
     id: 'communication',
@@ -260,7 +280,7 @@ export const EXPERTISE_AREAS: ExpertiseItem[] = [
       'Managing ticket verification and registration counters',
       'Assisting with technical and exhibitor booth coordination',
     ],
-    appliedIn: ["Hariharan Ji's Live Concert", 'Concerts & Conclaves', 'Expo Events'],
+    appliedIn: ['Infinity Eventz (Internship)', "Hariharan Ji's Live Concert", 'Concerts & Conclaves', 'Expo Events'],
   },
 ];
 

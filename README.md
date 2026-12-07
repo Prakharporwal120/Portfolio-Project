@@ -10,9 +10,9 @@ An editorial personal brand and portfolio website for **Bhuvi Porwal** (Event Ma
   - **Midnight Espresso & Candlelit Gold Theme** (`#211C19`, `#C9AE82`) for the Experience archive.
   - **Typography**: `Cormorant Garamond`, `Manrope`, `Anton`, and `Allura`.
 - **Interactive Views**:
-  - **Home (`HomeFlagshipView`)**: Split Hero cover with rotating editorial seal, scrolling discipline marquee, Curator's Manifesto, interactive 4-slide *Four Worlds of Execution* lookbook, themed Chapter Directory, and Aesthetic Lens triptych.
+  - **Home (`HomeFlagshipView`)**: Split Hero cover with rotating editorial seal, scrolling discipline marquee, Curator's Manifesto, interactive 5-slide *Five Worlds of Execution* lookbook, themed Chapter Directory, and Aesthetic Lens triptych.
   - **About (`AboutChapterView`)**: Poster-style typographic header (`ABOUT ME` + `Event Curator` script over sweeping espresso waves), arched portrait frame, resume highlights, skillset summary, and *Beyond the Events* gallery.
-  - **Experience (`ExperienceChapterView`)**: Interactive 4-chapter selector and spotlight stage covering Wedding Events, Hariharan Ji's Live Concert, Concerts/Conclaves & Cultural Events, and Corporate/Expo Events.
+  - **Experience (`ExperienceChapterView`)**: Interactive 5-chapter selector and spotlight stage covering the Infinity Eventz Internship (Event Manager Intern), Wedding Events, Hariharan Ji's Live Concert, Concerts/Conclaves & Cultural Events, and Corporate/Expo Events.
   - **Expertise (`ExpertiseChapterView`)**: Architectural Bento grid of 9 core competencies where clicking any card opens an explanation pop-up modal with keyboard navigation (`Esc`, `Left`/`Right` arrows).
   - **Certificates (`CertificatesChapterView`)**: Interactive centerpiece folio viewer and 3D-tilt credential cards.
   - **Contact (`ContactChapterView`)**: Two-tone concierge salon with clickable email (`bhuviporwal@gmail.com`), one-click copy, clickable phone (`6399100020`), and an embedded `mailto:` inquiry draft composer.
