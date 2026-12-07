@@ -83,7 +83,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: 'Event Manager Intern',
     badge: 'Internship',
     image: '/images/exp-internship.jpg',
-    imageAlt: 'Behind-the-scenes luxury ballroom production setup with warm amber lighting and floral arches',
+    imageAlt: 'Evening camp hospitality and dining pavilion setup coordinated on-ground',
+    isPortrait: true,
     responsibilities: [
       'Event planning.',
       'Event coordinating.',
@@ -130,7 +131,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     title: 'Concerts, Conclaves & Cultural Events',
     role: 'Event Assistant',
     image: '/images/exp-cultural.jpg',
-    imageAlt: 'Minimalist warm sandstone auditorium curated for a cultural conclave',
+    imageAlt: 'Outdoor concert stage setup with LED backdrop, lighting truss, and stage drapery',
+    isPortrait: true,
     responsibilities: [
       'Event setup.',
       'Guest support.',
