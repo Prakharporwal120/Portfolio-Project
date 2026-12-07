@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Anton", Impact, sans-serif;
+  --font-script: "Allura", cursive;
+
+  --color-ivory: #F8F5EF;
+  --color-champagne: #E8DCCB;
+  --color-sand: #D5C4AE;
+  --color-gold: #B69A70;
+  --color-espresso: #29231F;
+  --color-warm-white: #FFFDF9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F8F5EF;
+    color: #29231F;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #F8F5EF;
+    color: #29231F;
+  }
+}
+
+/* Subtle editorial paper grain */
+.editorial-grain {
+  background-image: radial-gradient(rgba(41, 35, 31, 0.032) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Slow luxury editorial marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.group:hover .animate-marquee,
+.marquee-wrap:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Slow rotating editorial seal */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 26s linear infinite;
+}
+
+/* Custom warm scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F5EF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D5C4AE;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B69A70;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-slow-spin {
+    animation: none;
+  }
+}

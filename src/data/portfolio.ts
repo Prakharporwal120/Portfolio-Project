@@ -1,0 +1,316 @@
+export type TabId =
+  | 'home'
+  | 'about'
+  | 'experience'
+  | 'expertise'
+  | 'certificates'
+  | 'contact';
+
+export interface NavItem {
+  id: TabId;
+  label: string;
+  href: string;
+  subtitle: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  numeral: string;
+  title: string;
+  role: string;
+  image: string;
+  imageAlt: string;
+  responsibilities: string[];
+}
+
+export interface ExpertiseItem {
+  id: string;
+  index: string;
+  title: string;
+  iconName:
+    | 'calendar'
+    | 'users'
+    | 'handshake'
+    | 'clock'
+    | 'layers'
+    | 'message'
+    | 'palette'
+    | 'utensils'
+    | 'compass';
+  summary: string;
+  focusPoints: string[];
+  appliedIn: string[];
+}
+
+export interface CreativeInterest {
+  id: string;
+  index: string;
+  title: string;
+  image: string;
+  imageAlt: string;
+}
+
+export interface CertificateItem {
+  id: string;
+  index: string;
+  eventTitle: string;
+  credentialType: string;
+}
+
+export const NAV_ITEMS: NavItem[] = [
+  { id: 'home', label: 'Home', href: '#home', subtitle: 'Flagship Portfolio' },
+  { id: 'about', label: 'About', href: '#about', subtitle: 'The Curator' },
+  { id: 'experience', label: 'Experience', href: '#experience', subtitle: 'My Journey' },
+  { id: 'expertise', label: 'Expertise', href: '#expertise', subtitle: 'Capabilities' },
+  { id: 'certificates', label: 'Certificates', href: '#certificates', subtitle: 'Recognition' },
+  { id: 'contact', label: 'Contact', href: '#contact', subtitle: 'Private Salon' },
+];
+
+export const ABOUT_PARAGRAPHS: string[] = [
+  "I'm Bhuvi Porwal, an Event Management student at AAFT, Noida, with a passion for designing and executing meaningful experiences.",
+  'My journey has given me opportunities to explore weddings, live concerts, corporate events, exhibitions, and cultural gatherings.',
+  'I enjoy working behind the scenes, coordinating different elements, collaborating with teams, and ensuring that every detail contributes to a memorable experience.',
+  "For me, event management is more than planning an occasion. It's about creating emotions, connections, and memories.",
+];
+
+export const EXPERIENCES: ExperienceItem[] = [
+  {
+    id: 'wedding-events',
+    numeral: 'I',
+    title: 'Wedding Events',
+    role: 'Event Management Team Member',
+    image: '/images/exp-wedding.jpg',
+    imageAlt: 'Candlelit luxury Indian wedding floral table arrangement in ivory and champagne gold',
+    responsibilities: [
+      'Assisted in planning and execution of décor.',
+      'Hospitality management.',
+      'Vendor coordination.',
+      'Photography management.',
+      'Guest experience management.',
+    ],
+  },
+  {
+    id: 'hariharan-concert',
+    numeral: 'II',
+    title: "Hariharan Ji's Live Concert",
+    role: 'Volunteer',
+    image: '/images/exp-concert.jpg',
+    imageAlt: 'Warm golden stage lighting inside a classical live concert auditorium',
+    responsibilities: [
+      'Supported backstage operations.',
+      'Crowd control.',
+      'Artist management.',
+      'Seating coordination.',
+      'Ticket verification.',
+    ],
+  },
+  {
+    id: 'concerts-conclaves-cultural',
+    numeral: 'III',
+    title: 'Concerts, Conclaves & Cultural Events',
+    role: 'Event Assistant',
+    image: '/images/exp-cultural.jpg',
+    imageAlt: 'Minimalist warm sandstone auditorium curated for a cultural conclave',
+    responsibilities: [
+      'Event setup.',
+      'Guest support.',
+      'Registration desks.',
+      'Technical coordination.',
+    ],
+  },
+  {
+    id: 'corporate-expo',
+    numeral: 'IV',
+    title: 'Corporate Events & Expo Events',
+    role: 'Event Volunteer',
+    image: '/images/exp-corporate.jpg',
+    imageAlt: 'Architectural exhibition pavilion with warm travertine display plinths and soft lighting',
+    responsibilities: [
+      'Exhibitor support.',
+      'Booth coordination.',
+      'Registration counters.',
+      'Ushering.',
+      'Visitor engagement.',
+    ],
+  },
+];
+
+export const EXPERTISE_AREAS: ExpertiseItem[] = [
+  {
+    id: 'planning',
+    index: '01',
+    title: 'Event Planning & Coordination',
+    iconName: 'calendar',
+    summary:
+      'Translating creative event concepts into organized, seamless execution—coordinating décor, setup, and on-ground flow from start to finish.',
+    focusPoints: [
+      'Planning and executing wedding décor elements',
+      'Coordinating event setup and operational flow',
+      'Supporting registration desks and stage-side readiness',
+    ],
+    appliedIn: ['Wedding Events', 'Concerts, Conclaves & Cultural Events'],
+  },
+  {
+    id: 'hospitality',
+    index: '02',
+    title: 'Guest & Hospitality Management',
+    iconName: 'users',
+    summary:
+      'Ensuring every attendee feels welcomed and cared for through attentive hospitality, smooth arrival management, and thoughtful guest support.',
+    focusPoints: [
+      'Managing guest experience and hospitality flow',
+      'Leading registration desks, ushering, and seating coordination',
+      'Driving warm visitor engagement across event spaces',
+    ],
+    appliedIn: ['Wedding Events', 'Corporate Events & Expo Events', 'Cultural Events'],
+  },
+  {
+    id: 'vendor-coord',
+    index: '03',
+    title: 'Vendor Coordination',
+    iconName: 'handshake',
+    summary:
+      'Aligning multiple creative and operational partners so décor, photography, booths, and service teams deliver harmoniously.',
+    focusPoints: [
+      'Coordinating wedding vendors and photography teams',
+      'Supporting exhibitors and managing booth coordination',
+      'Keeping external teams aligned with venue timelines',
+    ],
+    appliedIn: ['Wedding Events', 'Corporate Events & Expo Events'],
+  },
+  {
+    id: 'time',
+    index: '04',
+    title: 'Time Management',
+    iconName: 'clock',
+    summary:
+      'Balancing simultaneous on-ground responsibilities, setup milestones, and live schedules calmly without compromising attention to detail.',
+    focusPoints: [
+      'Synchronizing registration, ticketing, and seating timelines',
+      'Keeping backstage and floor transitions on schedule',
+      'Prioritizing fast-moving tasks during live events',
+    ],
+    appliedIn: ["Hariharan Ji's Live Concert", 'Concerts & Conclaves'],
+  },
+  {
+    id: 'team',
+    index: '05',
+    title: 'Team Collaboration',
+    iconName: 'layers',
+    summary:
+      'Working closely alongside fellow coordinators, backstage crews, technical staff, and hospitality volunteers to deliver unified experiences.',
+    focusPoints: [
+      'Collaborating as an Event Management Team Member',
+      'Partnering with backstage and technical coordination teams',
+      'Coordinating across volunteer desks and floor zones',
+    ],
+    appliedIn: ['Wedding Events', "Hariharan Ji's Live Concert", 'Corporate & Expo Events'],
+  },
+  {
+    id: 'communication',
+    index: '06',
+    title: 'Communication Skills',
+    iconName: 'message',
+    summary:
+      'Clear, composed, and empathetic communication with guests, artists, exhibitors, and behind-the-scenes teams.',
+    focusPoints: [
+      'Supporting artist management and backstage communication',
+      'Guiding visitors, guests, and exhibitors clearly',
+      'Relaying updates swiftly across coordination desks',
+    ],
+    appliedIn: ["Hariharan Ji's Live Concert", 'Corporate Events & Expo Events'],
+  },
+  {
+    id: 'creativity',
+    index: '07',
+    title: 'Creativity & Art Concepts',
+    iconName: 'palette',
+    summary:
+      'Bringing visual sensitivity, aesthetic warmth, and artistic perspective—rooted in painting and creative exploration—to event environments.',
+    focusPoints: [
+      'Contributing to décor styling and visual atmosphere',
+      'Drawing inspiration from painting and creative art forms',
+      'Exploring diverse event settings for fresh spatial ideas',
+    ],
+    appliedIn: ['Wedding Events', 'Beyond the Events'],
+  },
+  {
+    id: 'culinary',
+    index: '08',
+    title: 'Culinary Skills',
+    iconName: 'utensils',
+    summary:
+      'A keen appreciation for cuisine, flavor, and dining presentation that enriches hospitality curation and guest dining experiences.',
+    focusPoints: [
+      'Cooking and experimenting with diverse cuisines',
+      'Understanding guest hospitality and dining sensibilities',
+      'Connecting culinary details to memorable event moments',
+    ],
+    appliedIn: ['Beyond the Events', 'Guest & Hospitality Management'],
+  },
+  {
+    id: 'logistics',
+    index: '09',
+    title: 'Vendor & Logistics Support',
+    iconName: 'compass',
+    summary:
+      'Hands-on operational support behind the scenes—from crowd flow and ticket verification to technical and booth logistics.',
+    focusPoints: [
+      'Supporting backstage operations and crowd control',
+      'Managing ticket verification and registration counters',
+      'Assisting with technical and exhibitor booth coordination',
+    ],
+    appliedIn: ["Hariharan Ji's Live Concert", 'Concerts & Conclaves', 'Expo Events'],
+  },
+];
+
+export const CREATIVE_INTERESTS: CreativeInterest[] = [
+  {
+    id: 'cooking',
+    index: '01',
+    title: 'Cooking and experimenting with cuisines.',
+    image: '/images/interest-cooking.jpg',
+    imageAlt: 'Artisanal culinary plating with warm spices, ceramics, and linen in soft morning light',
+  },
+  {
+    id: 'painting',
+    index: '02',
+    title: 'Painting and creative art forms.',
+    image: '/images/interest-painting.jpg',
+    imageAlt: 'Sunlit creative atelier featuring an abstract linen canvas in ivory, sand, and espresso tones',
+  },
+  {
+    id: 'environments',
+    index: '03',
+    title: 'Exploring diverse event environments.',
+    image: '/images/interest-venues.jpg',
+    imageAlt: 'Grand heritage sandstone courtyard and open-air pavilion illuminated at golden hour',
+  },
+];
+
+export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: 'global-film-fest',
+    index: '01',
+    eventTitle: 'Global Film Festival',
+    credentialType: 'Certificate of Participation',
+  },
+  {
+    id: 'global-journalism-fest',
+    index: '02',
+    eventTitle: 'Global Journalism Fest',
+    credentialType: 'Certificate of Participation',
+  },
+  {
+    id: 'concert-participation',
+    index: '03',
+    eventTitle: 'Concert Event',
+    credentialType: 'Participation Certificate',
+  },
+];
+
+export const CONTACT_INFO = {
+  email: 'bhuviporwal@gmail.com',
+  phoneDisplay: '6399100020',
+  phoneHref: 'tel:6399100020',
+};
