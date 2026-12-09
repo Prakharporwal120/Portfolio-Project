@@ -38,8 +38,8 @@ const CHAPTER_DIRECTORY: Array<{
   {
     id: 'about',
     num: '01',
-    title: 'About & Creative Atelier',
-    themeTag: 'Butter-Cream & Espresso',
+    title: 'About & Creative Profile',
+    themeTag: 'Personal Story',
     teaser: 'AAFT, Noida journey, creative philosophy, and artistic inspirations.',
     toneClass: 'bg-[#FAF3DF] text-[#29231F] border-[#29231F]/20',
   },
@@ -47,7 +47,7 @@ const CHAPTER_DIRECTORY: Array<{
     id: 'experience',
     num: '02',
     title: 'Experience & Execution',
-    themeTag: 'Candlelit Espresso Theme',
+    themeTag: 'Work & Events',
     teaser:
       'Infinity Eventz Internship, Weddings, Hariharan Ji’s Live Concert, Cultural Conclaves, and Corporate Expos.',
     toneClass: 'bg-[#211C19] text-[#FFFDF9] border-[#B69A70]/50',
@@ -56,7 +56,7 @@ const CHAPTER_DIRECTORY: Array<{
     id: 'expertise',
     num: '03',
     title: 'Areas of Expertise',
-    themeTag: 'Cream Bento Blueprint',
+    themeTag: 'Core Skills',
     teaser: '9 core disciplines across planning, hospitality, coordination, and design.',
     toneClass: 'bg-[#FAF3DF] text-[#29231F] border-[#29231F]/20',
   },
@@ -64,7 +64,7 @@ const CHAPTER_DIRECTORY: Array<{
     id: 'certificates',
     num: '04',
     title: 'Certifications & Folios',
-    themeTag: 'Cream Folio Archive',
+    themeTag: 'Credentials',
     teaser: 'Global Film Festival, Global Journalism Fest, and Concert participation.',
     toneClass: 'bg-[#FAF3DF] text-[#29231F] border-[#29231F]/20',
   },
@@ -114,7 +114,7 @@ export function HomeFlagshipView({ onNavigate }: HomeFlagshipViewProps) {
                     <div className="mt-3.5 flex items-center justify-between border-t border-[#29231F]/15 pt-3 text-[11px] uppercase tracking-[0.22em] text-[#29231F]/70">
                       <span>Bhuvi Porwal</span>
                       <span className="inline-flex items-center gap-1.5 text-[#B47A5E] group-hover:translate-x-0.5 transition-transform">
-                        Open Atelier <ArrowUpRight className="h-3.5 w-3.5" />
+                        View Profile <ArrowUpRight className="h-3.5 w-3.5" />
                       </span>
                     </div>
                   </div>
@@ -347,8 +347,8 @@ export function HomeFlagshipView({ onNavigate }: HomeFlagshipViewProps) {
               </div>
 
               <p className="max-w-md text-sm font-light leading-relaxed text-[#29231F]/75">
-                Each section opens as its own bespoke themed experience. Choose a chapter below to
-                explore.
+                Select a chapter below to explore Bhuvi&apos;s story, experience, skills, and
+                credentials.
               </p>
             </div>
           </EditorialReveal>
@@ -477,7 +477,7 @@ export function HomeFlagshipView({ onNavigate }: HomeFlagshipViewProps) {
               className="group relative inline-flex cursor-pointer items-center gap-3 overflow-hidden bg-[#29231F] px-8 py-4 text-xs font-medium uppercase tracking-[0.22em] text-[#FFFDF9] transition-colors hover:bg-[#3A312C]"
             >
               <FoilSweep light />
-              <span className="relative">Open Contact Salon</span>
+              <span className="relative">Get in Touch</span>
               <ArrowUpRight className="relative h-4 w-4 text-[#D5C4AE] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </Magnetic>

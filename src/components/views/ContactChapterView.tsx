@@ -52,7 +52,7 @@ export function ContactChapterView({ onNavigate }: ContactChapterViewProps) {
         >
           <span className="h-px w-8 bg-[#B47A5E]" />
           <span className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#B47A5E]">
-            Chapter 05 · Private Concierge Salon
+            Chapter 05 · Contact &amp; Inquiries
           </span>
         </motion.div>
 

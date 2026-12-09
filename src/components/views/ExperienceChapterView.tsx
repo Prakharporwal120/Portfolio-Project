@@ -37,7 +37,7 @@ export function ExperienceChapterView({ onNavigate }: ExperienceChapterViewProps
             <div className="mb-3 flex items-center gap-3">
               <span className="h-px w-8 bg-[#B69A70]" />
               <span className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#C9AE82]">
-                Chapter 02 · Candlelit Archive
+                Chapter 02 · Event Journey
               </span>
             </div>
             <h1 className="font-serif text-5xl font-normal tracking-[-0.015em] text-[#FFFDF9] sm:text-6xl lg:text-7xl">

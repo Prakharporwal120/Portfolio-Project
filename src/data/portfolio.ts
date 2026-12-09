@@ -71,7 +71,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'experience', label: 'Experience', href: '#experience', subtitle: 'My Journey' },
   { id: 'expertise', label: 'Expertise', href: '#expertise', subtitle: 'Capabilities' },
   { id: 'certificates', label: 'Certificates', href: '#certificates', subtitle: 'Recognition' },
-  { id: 'contact', label: 'Contact', href: '#contact', subtitle: 'Private Salon' },
+  { id: 'contact', label: 'Contact', href: '#contact', subtitle: 'Get in Touch' },
 ];
 
 export const ABOUT_PARAGRAPHS: string[] = [

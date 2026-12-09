@@ -87,7 +87,7 @@ export function ExpertiseChapterView({ onNavigate }: ExpertiseChapterViewProps) 
             <div className="mb-3 flex items-center gap-3">
               <span className="h-px w-8 bg-[#B47A5E]" />
               <span className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#B47A5E]">
-                Chapter 03 · Studio Blueprint
+                Chapter 03 · Capabilities
               </span>
             </div>
             <h1 className="font-serif text-5xl font-normal tracking-[-0.015em] text-[#29231F] sm:text-6xl lg:text-7xl">
