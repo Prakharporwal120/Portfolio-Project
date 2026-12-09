@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { EXPERTISE_AREAS, ExpertiseItem, TabId } from '../../data/portfolio';
 import { EDITORIAL_EASE } from '../Reveal';
-import { SpotlightCard } from '../LuxuryEffects';
+import { FoilSweep, Magnetic, SpotlightCard } from '../LuxuryEffects';
 import { ChapterPager } from './ChapterPager';
 
 const ICON_MAP: Record<ExpertiseItem['iconName'], typeof CalendarCheck> = {
@@ -119,7 +119,7 @@ export function ExpertiseChapterView({ onNavigate }: ExpertiseChapterViewProps) 
               <SpotlightCard className="flex h-full flex-col justify-between p-8 sm:p-11">
                 <div>
                   <div className="flex items-start justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center bg-[#29231F] text-[#F7EED3]">
+                    <div className="flex h-12 w-12 items-center justify-center bg-[#29231F] text-[#F7EED3] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
                       <FeaturedIcon className="h-5 w-5" strokeWidth={1.35} />
                     </div>
                     <span className="font-serif text-sm italic text-[#B47A5E]">
@@ -142,14 +142,17 @@ export function ExpertiseChapterView({ onNavigate }: ExpertiseChapterViewProps) 
                 </div>
 
                 <div className="mt-10 flex flex-wrap items-center gap-3 pt-4">
-                  <button
-                    type="button"
-                    onClick={() => setModalItemIndex(0)}
-                    className="inline-flex cursor-pointer items-center gap-2 border border-[#29231F]/40 bg-[#FAF3DF] px-5 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#29231F] transition-all duration-300 hover:border-[#29231F] hover:bg-[#29231F] hover:text-[#F7EED3]"
-                  >
-                    <span>Explore Details</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </button>
+                  <Magnetic>
+                    <button
+                      type="button"
+                      onClick={() => setModalItemIndex(0)}
+                      className="group/btn relative inline-flex cursor-pointer items-center gap-2 overflow-hidden border border-[#29231F]/40 bg-[#FAF3DF] px-5 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#29231F] transition-all duration-300 hover:border-[#29231F] hover:bg-[#29231F] hover:text-[#F7EED3]"
+                    >
+                      <FoilSweep />
+                      <span className="relative">Explore Details</span>
+                      <ArrowUpRight className="relative h-3.5 w-3.5" />
+                    </button>
+                  </Magnetic>
 
                   <button
                     type="button"
@@ -178,7 +181,7 @@ export function ExpertiseChapterView({ onNavigate }: ExpertiseChapterViewProps) 
                     >
                       <SpotlightCard className="flex h-full flex-col justify-between p-8 sm:p-9 transition-colors duration-300 hover:bg-[#FFFDF7]">
                         <div className="flex items-start justify-between">
-                          <div className="flex h-11 w-11 items-center justify-center border border-[#29231F]/20 bg-[#F7EED3] text-[#B47A5E] transition-colors group-hover:border-[#B47A5E]">
+                          <div className="flex h-11 w-11 items-center justify-center border border-[#29231F]/20 bg-[#F7EED3] text-[#B47A5E] transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 group-hover:border-[#B47A5E]">
                             <Icon className="h-5 w-5" strokeWidth={1.3} />
                           </div>
                           <span className="font-serif text-sm italic text-[#B47A5E]">
@@ -215,7 +218,7 @@ export function ExpertiseChapterView({ onNavigate }: ExpertiseChapterViewProps) 
                     >
                       <SpotlightCard className="flex h-full flex-col justify-between p-7 sm:p-8 transition-colors duration-300 hover:bg-[#FFFDF7]">
                         <div className="flex items-start justify-between">
-                          <div className="flex h-10 w-10 items-center justify-center border border-[#29231F]/20 bg-[#F7EED3] text-[#B47A5E] transition-colors group-hover:border-[#B47A5E]">
+                          <div className="flex h-10 w-10 items-center justify-center border border-[#29231F]/20 bg-[#F7EED3] text-[#B47A5E] transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 group-hover:border-[#B47A5E]">
                             <Icon className="h-4 w-4" strokeWidth={1.3} />
                           </div>
                           <span className="font-serif text-sm italic text-[#B47A5E]">

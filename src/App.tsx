@@ -3,7 +3,11 @@ import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { HomeFlagshipView } from './components/HomeFlagshipView';
 import { Footer } from './components/Footer';
-import { LuxuryCursor, ScrollProgressBar } from './components/LuxuryEffects';
+import {
+  AmbientGoldDust,
+  LuxuryCursor,
+  ScrollProgressBar,
+} from './components/LuxuryEffects';
 import { EDITORIAL_EASE } from './components/Reveal';
 import { TabId } from './data/portfolio';
 import { AboutChapterView } from './components/views/AboutChapterView';
@@ -60,6 +64,7 @@ export function App() {
       >
         <ScrollProgressBar />
         <LuxuryCursor />
+        <AmbientGoldDust isDarkTheme={isDarkTheme} />
         <Navbar
           activeTab={activeTab}
           onSelectTab={handleNavigate}

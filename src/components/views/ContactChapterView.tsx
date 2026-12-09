@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Mail, Phone } from 'lucide-react';
 import { CONTACT_INFO, TabId } from '../../data/portfolio';
 import { EDITORIAL_EASE } from '../Reveal';
+import { FoilSweep, Magnetic } from '../LuxuryEffects';
 import { ChapterPager } from './ChapterPager';
 
 interface ContactChapterViewProps {
@@ -63,8 +64,14 @@ export function ContactChapterView({ onNavigate }: ContactChapterViewProps) {
           className="grid grid-cols-1 overflow-hidden border border-[#29231F]/20 shadow-[0_30px_80px_rgba(41,35,31,0.12)] lg:grid-cols-12"
         >
           {/* Left Deep Espresso Panel */}
-          <div className="flex flex-col justify-between bg-[#29231F] p-8 text-[#FFFDF9] sm:p-12 lg:col-span-6 lg:p-14">
-            <div>
+          <div className="relative flex flex-col justify-between overflow-hidden bg-[#29231F] p-8 text-[#FFFDF9] sm:p-12 lg:col-span-6 lg:p-14">
+            <motion.div
+              aria-hidden="true"
+              animate={{ opacity: [0.45, 0.85, 0.45], scale: [1, 1.08, 1] }}
+              transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
+              className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(201,174,130,0.22)_0%,transparent_70%)] blur-2xl"
+            />
+            <div className="relative z-10">
               <h1 className="font-serif text-4xl font-normal leading-[1.08] sm:text-5xl lg:text-6xl">
                 Let&apos;s Create Something{' '}
                 <span className="italic font-light text-[#C9AE82]">Unforgettable.</span>
@@ -123,14 +130,17 @@ export function ContactChapterView({ onNavigate }: ContactChapterViewProps) {
               </div>
             </div>
 
-            <div className="mt-12 flex flex-wrap gap-4 pt-6 border-t border-[#B69A70]/20">
-              <a
-                href={`mailto:${CONTACT_INFO.email}`}
-                className="inline-flex items-center gap-2.5 bg-[#FFFDF9] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#29231F] transition-colors hover:bg-[#E8DCCB]"
-              >
-                <Mail className="h-4 w-4" strokeWidth={1.4} />
-                <span>Email Me</span>
-              </a>
+            <div className="relative z-10 mt-12 flex flex-wrap gap-4 pt-6 border-t border-[#B69A70]/20">
+              <Magnetic>
+                <a
+                  href={`mailto:${CONTACT_INFO.email}`}
+                  className="group relative inline-flex items-center gap-2.5 overflow-hidden bg-[#FFFDF9] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#29231F] transition-colors hover:bg-[#E8DCCB]"
+                >
+                  <FoilSweep />
+                  <Mail className="relative h-4 w-4" strokeWidth={1.4} />
+                  <span className="relative">Email Me</span>
+                </a>
+              </Magnetic>
             </div>
           </div>
 
@@ -200,17 +210,16 @@ export function ContactChapterView({ onNavigate }: ContactChapterViewProps) {
                 />
               </div>
 
-              <button
-                type="submit"
-                className="group relative inline-flex w-full cursor-pointer items-center justify-center gap-3 overflow-hidden bg-[#29231F] px-7 py-4 text-xs font-medium uppercase tracking-[0.22em] text-[#FFFDF9] transition-colors hover:bg-[#3A312C]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#B69A70]/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-                />
-                <span className="relative">Send via Email Draft</span>
-                <ArrowUpRight className="relative h-4 w-4 text-[#D5C4AE]" />
-              </button>
+              <Magnetic className="w-full">
+                <button
+                  type="submit"
+                  className="group relative inline-flex w-full cursor-pointer items-center justify-center gap-3 overflow-hidden bg-[#29231F] px-7 py-4 text-xs font-medium uppercase tracking-[0.22em] text-[#FFFDF9] transition-colors hover:bg-[#3A312C]"
+                >
+                  <FoilSweep light />
+                  <span className="relative">Send via Email Draft</span>
+                  <ArrowUpRight className="relative h-4 w-4 text-[#D5C4AE] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </button>
+              </Magnetic>
             </form>
           </div>
         </motion.div>

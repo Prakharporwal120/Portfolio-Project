@@ -20,6 +20,7 @@ import {
 } from '../data/portfolio';
 import { Hero } from './Hero';
 import { ExperienceStageMedia } from './ExperienceStageMedia';
+import { FoilSweep, Magnetic, TiltCard } from './LuxuryEffects';
 import { EDITORIAL_EASE, EditorialReveal, ImageReveal } from './Reveal';
 
 interface HomeFlagshipViewProps {
@@ -93,28 +94,31 @@ export function HomeFlagshipView({ onNavigate }: HomeFlagshipViewProps) {
             {/* Portrait Vignette */}
             <div className="lg:col-span-5">
               <ImageReveal>
-                <div
-                  data-cursor="image"
-                  onClick={() => onNavigate('about')}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => e.key === 'Enter' && onNavigate('about')}
-                  className="group relative cursor-pointer border border-[#29231F]/20 bg-[#FAF3DF] p-3.5 transition-shadow duration-500 hover:shadow-[0_24px_60px_rgba(41,35,31,0.1)]"
-                >
-                  <div className="aspect-[4/5] overflow-hidden bg-[#29231F]">
-                    <img
-                      src="/images/bhuvi-porwal.jpg"
-                      alt="Bhuvi Porwal — Event Management & Creative Curation"
-                      className="h-full w-full object-cover object-[50%_18%] transition-transform duration-700 group-hover:scale-[1.04]"
-                    />
+                <TiltCard intensity={4}>
+                  <div
+                    data-cursor="image"
+                    onClick={() => onNavigate('about')}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => e.key === 'Enter' && onNavigate('about')}
+                    className="group relative cursor-pointer overflow-hidden border border-[#29231F]/20 bg-[#FAF3DF] p-3.5 transition-shadow duration-500 hover:shadow-[0_24px_60px_rgba(41,35,31,0.12)]"
+                  >
+                    <FoilSweep />
+                    <div className="aspect-[4/5] overflow-hidden bg-[#29231F]">
+                      <img
+                        src="/images/bhuvi-porwal.jpg"
+                        alt="Bhuvi Porwal — Event Management & Creative Curation"
+                        className="h-full w-full object-cover object-[50%_18%] transition-transform duration-700 group-hover:scale-[1.04]"
+                      />
+                    </div>
+                    <div className="mt-3.5 flex items-center justify-between border-t border-[#29231F]/15 pt-3 text-[11px] uppercase tracking-[0.22em] text-[#29231F]/70">
+                      <span>Bhuvi Porwal</span>
+                      <span className="inline-flex items-center gap-1.5 text-[#B47A5E] group-hover:translate-x-0.5 transition-transform">
+                        Open Atelier <ArrowUpRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
                   </div>
-                  <div className="mt-3.5 flex items-center justify-between border-t border-[#29231F]/15 pt-3 text-[11px] uppercase tracking-[0.22em] text-[#29231F]/70">
-                    <span>Bhuvi Porwal</span>
-                    <span className="inline-flex items-center gap-1.5 text-[#B47A5E] group-hover:translate-x-0.5 transition-transform">
-                      Open Atelier <ArrowUpRight className="h-3.5 w-3.5" />
-                    </span>
-                  </div>
-                </div>
+                </TiltCard>
               </ImageReveal>
             </div>
 
@@ -168,17 +172,20 @@ export function HomeFlagshipView({ onNavigate }: HomeFlagshipViewProps) {
                 </div>
 
                 <div className="mt-8">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('about')}
-                    className="group inline-flex cursor-pointer items-center gap-3 border border-[#29231F]/35 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#29231F] transition-all duration-300 hover:border-[#29231F] hover:bg-[#E8DCCB]/50"
-                  >
-                    <span>Read Full Story</span>
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                      strokeWidth={1.4}
-                    />
-                  </button>
+                  <Magnetic>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('about')}
+                      className="group relative inline-flex cursor-pointer items-center gap-3 overflow-hidden border border-[#29231F]/35 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#29231F] transition-all duration-300 hover:border-[#29231F] hover:bg-[#E8DCCB]/50"
+                    >
+                      <FoilSweep />
+                      <span className="relative">Read Full Story</span>
+                      <ArrowRight
+                        className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                        strokeWidth={1.4}
+                      />
+                    </button>
+                  </Magnetic>
                 </div>
               </EditorialReveal>
             </div>
@@ -213,22 +220,26 @@ export function HomeFlagshipView({ onNavigate }: HomeFlagshipViewProps) {
               <span className="font-serif text-lg italic text-[#D5C4AE]">
                 0{lookbookIndex + 1} / 0{EXPERIENCES.length}
               </span>
-              <button
-                type="button"
-                onClick={handlePrevLook}
-                aria-label="Previous event lookbook"
-                className="flex h-11 w-11 cursor-pointer items-center justify-center border border-[#B69A70]/45 text-[#E8DCCB] transition-colors hover:border-[#C9AE82] hover:bg-[#B69A70]/15"
-              >
-                <ArrowLeft className="h-4 w-4" strokeWidth={1.4} />
-              </button>
-              <button
-                type="button"
-                onClick={handleNextLook}
-                aria-label="Next event lookbook"
-                className="flex h-11 w-11 cursor-pointer items-center justify-center border border-[#B69A70]/45 text-[#E8DCCB] transition-colors hover:border-[#C9AE82] hover:bg-[#B69A70]/15"
-              >
-                <ArrowRight className="h-4 w-4" strokeWidth={1.4} />
-              </button>
+              <Magnetic strength={0.2}>
+                <button
+                  type="button"
+                  onClick={handlePrevLook}
+                  aria-label="Previous event lookbook"
+                  className="flex h-11 w-11 cursor-pointer items-center justify-center border border-[#B69A70]/45 text-[#E8DCCB] transition-colors hover:border-[#C9AE82] hover:bg-[#B69A70]/15"
+                >
+                  <ArrowLeft className="h-4 w-4" strokeWidth={1.4} />
+                </button>
+              </Magnetic>
+              <Magnetic strength={0.2}>
+                <button
+                  type="button"
+                  onClick={handleNextLook}
+                  aria-label="Next event lookbook"
+                  className="flex h-11 w-11 cursor-pointer items-center justify-center border border-[#B69A70]/45 text-[#E8DCCB] transition-colors hover:border-[#C9AE82] hover:bg-[#B69A70]/15"
+                >
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.4} />
+                </button>
+              </Magnetic>
             </div>
           </div>
 
@@ -271,34 +282,49 @@ export function HomeFlagshipView({ onNavigate }: HomeFlagshipViewProps) {
                   Focus areas: {currentLook.responsibilities.join(' · ')}
                 </p>
 
-                <button
-                  type="button"
-                  onClick={() => onNavigate('experience')}
-                  className="group mt-8 inline-flex cursor-pointer items-center gap-3 bg-[#FFFDF9] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#29231F] transition-colors hover:bg-[#E8DCCB]"
-                >
-                  <span>Enter Experience Archive</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </button>
+                <Magnetic>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('experience')}
+                    className="group relative mt-8 inline-flex cursor-pointer items-center gap-3 overflow-hidden bg-[#FFFDF9] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#29231F] transition-colors hover:bg-[#E8DCCB]"
+                  >
+                    <FoilSweep />
+                    <span className="relative">Enter Experience Archive</span>
+                    <ArrowUpRight className="relative h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </button>
+                </Magnetic>
               </div>
             </motion.div>
           </AnimatePresence>
 
-          {/* Dot / Progress Indicators */}
+          {/* Dot / Progress Indicators with Shared Layout Highlight */}
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            {EXPERIENCES.map((exp, idx) => (
-              <button
-                key={exp.id}
-                type="button"
-                onClick={() => setLookbookIndex(idx)}
-                className={`cursor-pointer border px-4 py-2 text-[11px] uppercase tracking-[0.18em] transition-all ${
-                  idx === lookbookIndex
-                    ? 'border-[#C9AE82] bg-[#C9AE82]/15 text-[#FFFDF9]'
-                    : 'border-[#B69A70]/25 text-[#D5C4AE]/65 hover:border-[#B69A70]/60 hover:text-[#FFFDF9]'
-                }`}
-              >
-                {exp.numeral}. {exp.title}
-              </button>
-            ))}
+            {EXPERIENCES.map((exp, idx) => {
+              const active = idx === lookbookIndex;
+              return (
+                <button
+                  key={exp.id}
+                  type="button"
+                  onClick={() => setLookbookIndex(idx)}
+                  className={`relative cursor-pointer border px-4 py-2 text-[11px] uppercase tracking-[0.18em] transition-colors ${
+                    active
+                      ? 'border-transparent text-[#FFFDF9]'
+                      : 'border-[#B69A70]/25 text-[#D5C4AE]/65 hover:border-[#B69A70]/60 hover:text-[#FFFDF9]'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="lookbookPillActive"
+                      transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                      className="absolute inset-0 border border-[#C9AE82] bg-[#C9AE82]/15"
+                    />
+                  )}
+                  <span className="relative z-10">
+                    {exp.numeral}. {exp.title}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -330,34 +356,37 @@ export function HomeFlagshipView({ onNavigate }: HomeFlagshipViewProps) {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {CHAPTER_DIRECTORY.map((chapter, idx) => (
               <EditorialReveal key={chapter.id} delay={0.07 * idx}>
-                <button
-                  type="button"
-                  onClick={() => onNavigate(chapter.id)}
-                  className={`group flex h-full w-full cursor-pointer flex-col justify-between border p-8 sm:p-10 text-left transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(41,35,31,0.1)] ${chapter.toneClass}`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-serif text-2xl italic text-[#B69A70]">
-                        {chapter.num}
-                      </span>
-                      <span className="border border-current/25 px-3 py-1 text-[10px] uppercase tracking-[0.2em] opacity-80">
-                        {chapter.themeTag}
-                      </span>
+                <TiltCard intensity={4} className="h-full">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(chapter.id)}
+                    className={`group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden border p-8 sm:p-10 text-left transition-all duration-500 hover:shadow-[0_22px_50px_rgba(41,35,31,0.12)] ${chapter.toneClass}`}
+                  >
+                    <FoilSweep light={chapter.id === 'experience'} />
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className="font-serif text-2xl italic text-[#B69A70]">
+                          {chapter.num}
+                        </span>
+                        <span className="border border-current/25 px-3 py-1 text-[10px] uppercase tracking-[0.2em] opacity-80">
+                          {chapter.themeTag}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-7 font-serif text-3xl font-normal leading-snug">
+                        {chapter.title}
+                      </h3>
+                      <p className="mt-3 text-sm font-light leading-relaxed opacity-80">
+                        {chapter.teaser}
+                      </p>
                     </div>
 
-                    <h3 className="mt-7 font-serif text-3xl font-normal leading-snug">
-                      {chapter.title}
-                    </h3>
-                    <p className="mt-3 text-sm font-light leading-relaxed opacity-80">
-                      {chapter.teaser}
-                    </p>
-                  </div>
-
-                  <div className="mt-8 flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.2em] text-[#B69A70]">
-                    <span>Enter Chapter</span>
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
-                  </div>
-                </button>
+                    <div className="mt-8 flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.2em] text-[#B69A70]">
+                      <span>Enter Chapter</span>
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+                    </div>
+                  </button>
+                </TiltCard>
               </EditorialReveal>
             ))}
           </div>
@@ -394,15 +423,17 @@ export function HomeFlagshipView({ onNavigate }: HomeFlagshipViewProps) {
                 data-cursor="image"
                 className="group relative aspect-[4/3] overflow-hidden border border-[#D5C4AE]/70 bg-[#E8DCCB]"
               >
+                <FoilSweep light />
                 <img
                   src={item.image}
                   alt={item.imageAlt}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.07]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#29231F]/80 via-[#29231F]/20 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-5 text-[#FFFDF9]">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#29231F]/85 via-[#29231F]/25 to-transparent transition-opacity duration-500 group-hover:opacity-90" />
+                <div className="absolute bottom-0 left-0 right-0 p-5 text-[#FFFDF9] transition-transform duration-500 group-hover:-translate-y-1">
                   <span className="font-serif text-sm italic text-[#D5C4AE]">{item.index}</span>
                   <p className="mt-1 font-serif text-xl leading-snug">{item.title}</p>
+                  <div className="mt-2.5 h-px w-0 bg-[#C9AE82] transition-all duration-500 group-hover:w-14" />
                 </div>
               </div>
             ))}
@@ -439,14 +470,17 @@ export function HomeFlagshipView({ onNavigate }: HomeFlagshipViewProps) {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('contact')}
-            className="group inline-flex cursor-pointer items-center gap-3 bg-[#29231F] px-8 py-4 text-xs font-medium uppercase tracking-[0.22em] text-[#FFFDF9] transition-colors hover:bg-[#3A312C]"
-          >
-            <span>Open Contact Salon</span>
-            <ArrowUpRight className="h-4 w-4 text-[#D5C4AE] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
+          <Magnetic>
+            <button
+              type="button"
+              onClick={() => onNavigate('contact')}
+              className="group relative inline-flex cursor-pointer items-center gap-3 overflow-hidden bg-[#29231F] px-8 py-4 text-xs font-medium uppercase tracking-[0.22em] text-[#FFFDF9] transition-colors hover:bg-[#3A312C]"
+            >
+              <FoilSweep light />
+              <span className="relative">Open Contact Salon</span>
+              <ArrowUpRight className="relative h-4 w-4 text-[#D5C4AE] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
+          </Magnetic>
         </div>
       </section>
     </div>

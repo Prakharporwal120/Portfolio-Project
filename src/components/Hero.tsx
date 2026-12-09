@@ -2,7 +2,12 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { EDITORIAL_EASE } from './Reveal';
-import { EditorialMarquee } from './LuxuryEffects';
+import {
+  EditorialMarquee,
+  FoilSweep,
+  Magnetic,
+  TiltCard,
+} from './LuxuryEffects';
 import { TabId } from '../data/portfolio';
 
 const HERO_LINES = [
@@ -32,11 +37,13 @@ export function Hero({ onNavigate }: HeroProps) {
       ref={sectionRef}
       className="relative min-h-screen overflow-hidden bg-[#F7EED3] pt-28 lg:pt-32 flex flex-col justify-between"
     >
-      {/* Subtle architectural hairlines & ambient candlelight glow */}
+      {/* Subtle architectural hairlines & breathing ambient candlelight glow */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D5C4AE]/50 to-transparent" />
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-10%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(182,154,112,0.16)_0%,rgba(232,220,203,0.08)_45%,transparent_75%)] blur-2xl"
+        animate={{ opacity: [0.65, 1, 0.65], scale: [1, 1.06, 1] }}
+        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -top-24 right-[-10%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(182,154,112,0.2)_0%,rgba(232,220,203,0.09)_45%,transparent_75%)] blur-2xl"
       />
       <div
         aria-hidden="true"
@@ -99,40 +106,44 @@ export function Hero({ onNavigate }: HeroProps) {
             transition={{ duration: 0.85, delay: 0.54, ease: EDITORIAL_EASE }}
             className="mt-10 flex flex-wrap items-center gap-4 sm:gap-5"
           >
-            <a
-              href="#experience"
-              onClick={(e) => {
-                if (onNavigate) {
-                  e.preventDefault();
-                  onNavigate('experience');
-                }
-              }}
-              className="group relative inline-flex items-center gap-3 overflow-hidden bg-[#29231F] px-7 py-4 text-xs font-medium uppercase tracking-[0.2em] text-[#FFFDF9] transition-all duration-300 hover:bg-[#3A312C]"
-            >
-              {/* Subtle champagne sheen sweep */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#B69A70]/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-              />
-              <span className="relative">Explore My Journey</span>
-              <ArrowUpRight
-                className="relative h-4 w-4 text-[#D5C4AE] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                strokeWidth={1.5}
-              />
-            </a>
+            <Magnetic>
+              <a
+                href="#experience"
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate('experience');
+                  }
+                }}
+                className="group relative inline-flex items-center gap-3 overflow-hidden bg-[#29231F] px-7 py-4 text-xs font-medium uppercase tracking-[0.2em] text-[#FFFDF9] transition-all duration-300 hover:bg-[#3A312C]"
+              >
+                {/* Subtle champagne sheen sweep */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#B69A70]/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                />
+                <span className="relative">Explore My Journey</span>
+                <ArrowUpRight
+                  className="relative h-4 w-4 text-[#D5C4AE] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.5}
+                />
+              </a>
+            </Magnetic>
 
-            <a
-              href="#contact"
-              onClick={(e) => {
-                if (onNavigate) {
-                  e.preventDefault();
-                  onNavigate('contact');
-                }
-              }}
-              className="inline-flex items-center justify-center border border-[#29231F]/30 bg-transparent px-7 py-4 text-xs font-medium uppercase tracking-[0.2em] text-[#29231F] transition-all duration-300 hover:border-[#29231F] hover:bg-[#E8DCCB]/50"
-            >
-              Let&apos;s Connect
-            </a>
+            <Magnetic strength={0.18}>
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate('contact');
+                  }
+                }}
+                className="inline-flex items-center justify-center border border-[#29231F]/30 bg-transparent px-7 py-4 text-xs font-medium uppercase tracking-[0.2em] text-[#29231F] transition-all duration-300 hover:border-[#29231F] hover:bg-[#E8DCCB]/50"
+              >
+                Let&apos;s Connect
+              </a>
+            </Magnetic>
           </motion.div>
 
           {/* Subtle Editorial Scroll Indicator */}
@@ -186,26 +197,30 @@ export function Hero({ onNavigate }: HeroProps) {
             {/* Subtle outer champagne frame accent */}
             <div className="pointer-events-none absolute -inset-3 border border-[#29231F]/20 sm:-inset-4" />
 
-            <div
-              data-cursor="image"
-              className="group relative aspect-[4/5] w-full overflow-hidden bg-[#29231F] sm:aspect-[3/4] lg:aspect-[4/5] xl:max-h-[75vh]"
-            >
-              <motion.img
-                style={{ y: imageY, scale: imageScale }}
-                src="/images/hero-wedding.jpg"
-                alt="Candlelit luxury Indian wedding setup with ivory drapes, white roses, and champagne gold accents"
-                className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-[1.03]"
-              />
-              {/* Warm editorial vignette */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#29231F]/35 via-transparent to-transparent" />
-            </div>
+            <TiltCard intensity={3.5}>
+              <div
+                data-cursor="image"
+                className="group relative aspect-[4/5] w-full overflow-hidden bg-[#29231F] sm:aspect-[3/4] lg:aspect-[4/5] xl:max-h-[75vh] shadow-[0_24px_65px_rgba(41,35,31,0.14)]"
+              >
+                <FoilSweep light />
+                <motion.img
+                  style={{ y: imageY, scale: imageScale }}
+                  src="/images/hero-wedding.jpg"
+                  alt="Candlelit luxury Indian wedding setup with ivory drapes, white roses, and champagne gold accents"
+                  className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-[1.03]"
+                />
+                {/* Warm editorial vignette */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#29231F]/35 via-transparent to-transparent" />
+              </div>
+            </TiltCard>
 
             {/* Subtle Floating Editorial Typography */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -4 }}
               transition={{ duration: 0.9, delay: 0.65, ease: EDITORIAL_EASE }}
-              className="relative mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-8 max-w-xs border border-[#29231F]/25 bg-[#FAF3DF]/95 px-6 py-4 backdrop-blur-md shadow-[0_18px_40px_rgba(41,35,31,0.1)]"
+              className="relative mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-8 z-20 max-w-xs border border-[#29231F]/25 bg-[#FAF3DF]/95 px-6 py-4 backdrop-blur-md shadow-[0_18px_40px_rgba(41,35,31,0.1)]"
             >
               <p className="font-serif text-lg italic leading-snug text-[#29231F] sm:text-xl">
                 &ldquo;Where every detail tells a story.&rdquo;

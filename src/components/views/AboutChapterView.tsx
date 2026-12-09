@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useSpring } from 'framer-motion';
 import { ArrowUpRight, Compass, GraduationCap, Palette, Sparkles } from 'lucide-react';
 import {
   ABOUT_PARAGRAPHS,
@@ -7,6 +8,7 @@ import {
   TabId,
 } from '../../data/portfolio';
 import { EDITORIAL_EASE, EditorialReveal, ImageReveal } from '../Reveal';
+import { FoilSweep, Magnetic, SpotlightCard, TiltCard } from '../LuxuryEffects';
 import { ChapterPager } from './ChapterPager';
 
 interface AboutChapterViewProps {
@@ -44,10 +46,47 @@ const RESUME_HIGHLIGHTS = [
  * Dedicated ABOUT interface: Signature Poster Showcase + Resume Dossier
  */
 export function AboutChapterView({ onNavigate }: AboutChapterViewProps) {
+  const posterRef = useRef<HTMLElement>(null);
+  const bgShiftX = useSpring(0, { stiffness: 120, damping: 24 });
+  const bgShiftY = useSpring(0, { stiffness: 120, damping: 24 });
+  const fgShiftX = useSpring(0, { stiffness: 140, damping: 22 });
+  const fgShiftY = useSpring(0, { stiffness: 140, damping: 22 });
+
+  const handlePosterMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = posterRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    bgShiftX.set(-nx * 14);
+    bgShiftY.set(-ny * 10);
+    fgShiftX.set(nx * 12);
+    fgShiftY.set(ny * 8);
+  };
+
+  const handlePosterLeave = () => {
+    bgShiftX.set(0);
+    bgShiftY.set(0);
+    fgShiftX.set(0);
+    fgShiftY.set(0);
+  };
+
   return (
     <div className="min-h-screen bg-[#F7EED3] text-[#29231F] pt-20 sm:pt-24">
-      {/* 1. Signature Poster Cover (Inspired by Editorial Typographic Portrait Layout) */}
-      <section className="relative overflow-hidden bg-[#F7EED3] pt-10 sm:pt-14">
+      {/* 1. Signature Poster Cover with Interactive Depth Parallax */}
+      <section
+        ref={posterRef}
+        onMouseMove={handlePosterMove}
+        onMouseLeave={handlePosterLeave}
+        className="relative overflow-hidden bg-[#F7EED3] pt-10 sm:pt-14"
+      >
+        {/* Subtle breathing halo behind arched portrait */}
+        <motion.div
+          aria-hidden="true"
+          animate={{ opacity: [0.55, 0.9, 0.55], scale: [1, 1.07, 1] }}
+          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute bottom-12 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(180,122,94,0.22)_0%,transparent_72%)] blur-2xl"
+        />
+
         <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 sm:px-8">
           {/* Top Centered Name */}
           <motion.p
@@ -62,6 +101,7 @@ export function AboutChapterView({ onNavigate }: AboutChapterViewProps) {
           {/* Monumental Display Headline + Flowing Script Overlay */}
           <div className="relative mt-2 flex w-full flex-col items-center justify-center select-none">
             <motion.h1
+              style={{ x: bgShiftX, y: bgShiftY }}
               initial={{ opacity: 0, y: 24, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.9, delay: 0.08, ease: EDITORIAL_EASE }}
@@ -72,6 +112,7 @@ export function AboutChapterView({ onNavigate }: AboutChapterViewProps) {
 
             {/* Flowing Signature Script Across Headline */}
             <motion.div
+              style={{ x: fgShiftX, y: fgShiftY }}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.95, delay: 0.25, ease: EDITORIAL_EASE }}
@@ -102,16 +143,13 @@ export function AboutChapterView({ onNavigate }: AboutChapterViewProps) {
                 strokeWidth="1.6"
                 strokeLinecap="round"
               />
-              <path
-                d="M162 10 L 172 8 L 169 18 Z"
-                fill="currentColor"
-                opacity="0.85"
-              />
+              <path d="M162 10 L 172 8 L 169 18 Z" fill="currentColor" opacity="0.85" />
             </motion.svg>
           </div>
 
           {/* Center Arched Portrait Rising Over Espresso Curves */}
           <motion.div
+            style={{ x: fgShiftX }}
             initial={{ opacity: 0, y: 36 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.95, delay: 0.22, ease: EDITORIAL_EASE }}
@@ -121,11 +159,12 @@ export function AboutChapterView({ onNavigate }: AboutChapterViewProps) {
               data-cursor="image"
               className="group relative mx-auto w-56 sm:w-68 md:w-76 overflow-hidden rounded-t-full border-[5px] border-[#F7EED3] bg-[#29231F] shadow-[0_26px_65px_rgba(41,35,31,0.22)] ring-1 ring-[#B69A70]/65"
             >
+              <FoilSweep light />
               <div className="aspect-[4/5] overflow-hidden">
                 <img
                   src="/images/bhuvi-porwal.jpg"
                   alt="Bhuvi Porwal — Event Management & Creative Curation"
-                  className="h-full w-full object-cover object-[50%_14%] transition-transform duration-700 group-hover:scale-[1.04]"
+                  className="h-full w-full object-cover object-[50%_14%] transition-transform duration-700 group-hover:scale-[1.05]"
                 />
               </div>
             </div>
@@ -139,12 +178,10 @@ export function AboutChapterView({ onNavigate }: AboutChapterViewProps) {
             preserveAspectRatio="none"
             className="block h-28 w-full sm:h-40 lg:h-48"
           >
-            {/* Upper thin curved ribbon */}
             <path
               d="M0,42 C240,125 470,185 720,185 C980,185 1210,120 1440,55 L1440,86 C1210,145 975,198 720,198 C465,198 235,148 0,74 Z"
               fill="#29231F"
             />
-            {/* Lower solid espresso wave transitioning cleanly */}
             <path
               d="M0,104 C280,175 510,205 720,205 C930,205 1170,170 1440,96 L1440,210 L0,210 Z"
               fill="#29231F"
@@ -166,14 +203,17 @@ export function AboutChapterView({ onNavigate }: AboutChapterViewProps) {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('experience')}
-            className="group inline-flex shrink-0 cursor-pointer items-center gap-2.5 border border-[#C9AE82]/60 px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#F8F5EF] transition-colors hover:border-[#C9AE82] hover:bg-[#C9AE82]/15"
-          >
-            <span>Explore Experience</span>
-            <ArrowUpRight className="h-4 w-4 text-[#C9AE82] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
+          <Magnetic>
+            <button
+              type="button"
+              onClick={() => onNavigate('experience')}
+              className="group relative inline-flex shrink-0 cursor-pointer items-center gap-2.5 overflow-hidden border border-[#C9AE82]/60 px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#F8F5EF] transition-colors hover:border-[#C9AE82] hover:bg-[#C9AE82]/15"
+            >
+              <FoilSweep light />
+              <span className="relative">Explore Experience</span>
+              <ArrowUpRight className="relative h-4 w-4 text-[#C9AE82] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
+          </Magnetic>
         </div>
       </section>
 
@@ -184,46 +224,48 @@ export function AboutChapterView({ onNavigate }: AboutChapterViewProps) {
             {/* Left Column: Balanced Editorial Story Card */}
             <div className="lg:col-span-6 flex">
               <EditorialReveal className="flex w-full">
-                <div className="flex w-full flex-col justify-between border border-[#29231F]/20 bg-[#FAF3DF] p-8 sm:p-10 shadow-[0_18px_45px_rgba(41,35,31,0.05)]">
-                  <div>
-                    <div className="mb-4 flex items-center gap-3">
-                      <span className="h-px w-8 bg-[#B47A5E]" />
-                      <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#B47A5E]">
-                        Personal Story
+                <SpotlightCard className="flex w-full border border-[#29231F]/20 bg-[#FAF3DF] p-8 sm:p-10 shadow-[0_18px_45px_rgba(41,35,31,0.05)]">
+                  <div className="flex h-full flex-col justify-between">
+                    <div>
+                      <div className="mb-4 flex items-center gap-3">
+                        <span className="h-px w-8 bg-[#B47A5E]" />
+                        <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#B47A5E]">
+                          Personal Story
+                        </span>
+                      </div>
+
+                      <h2 className="font-serif text-4xl font-normal text-[#29231F] sm:text-5xl">
+                        Behind Every{' '}
+                        <span className="italic font-light text-[#B47A5E]">Experience</span>
+                      </h2>
+
+                      <div className="mt-7 space-y-5">
+                        {ABOUT_PARAGRAPHS.map((paragraph, index) => (
+                          <p
+                            key={index}
+                            className={`leading-[1.85] text-[#29231F]/85 ${
+                              index === 0
+                                ? 'font-serif text-2xl sm:text-[1.65rem] leading-[1.5] text-[#29231F]'
+                                : 'text-[15px] font-light'
+                            }`}
+                          >
+                            {paragraph}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Signature Anchor matching Poster Script */}
+                    <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-[#29231F]/15 pt-6">
+                      <span className="font-script text-4xl leading-none text-[#B47A5E]">
+                        Bhuvi Porwal
+                      </span>
+                      <span className="text-[11px] uppercase tracking-[0.22em] text-[#29231F]/65">
+                        AAFT, Noida · Event Management
                       </span>
                     </div>
-
-                    <h2 className="font-serif text-4xl font-normal text-[#29231F] sm:text-5xl">
-                      Behind Every{' '}
-                      <span className="italic font-light text-[#B47A5E]">Experience</span>
-                    </h2>
-
-                    <div className="mt-7 space-y-5">
-                      {ABOUT_PARAGRAPHS.map((paragraph, index) => (
-                        <p
-                          key={index}
-                          className={`leading-[1.85] text-[#29231F]/85 ${
-                            index === 0
-                              ? 'font-serif text-2xl sm:text-[1.65rem] leading-[1.5] text-[#29231F]'
-                              : 'text-[15px] font-light'
-                          }`}
-                        >
-                          {paragraph}
-                        </p>
-                      ))}
-                    </div>
                   </div>
-
-                  {/* Signature Anchor matching Poster Script */}
-                  <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-[#29231F]/15 pt-6">
-                    <span className="font-script text-4xl leading-none text-[#B47A5E]">
-                      Bhuvi Porwal
-                    </span>
-                    <span className="text-[11px] uppercase tracking-[0.22em] text-[#29231F]/65">
-                      AAFT, Noida · Event Management
-                    </span>
-                  </div>
-                </div>
+                </SpotlightCard>
               </EditorialReveal>
             </div>
 
@@ -234,22 +276,27 @@ export function AboutChapterView({ onNavigate }: AboutChapterViewProps) {
                   const Icon = card.icon;
                   return (
                     <EditorialReveal key={card.label} delay={0.06 * idx} className="flex">
-                      <div className="flex w-full flex-col justify-between border border-[#29231F]/20 bg-[#FAF3DF] p-6 transition-all duration-300 hover:border-[#B47A5E] hover:bg-[#FFFDF7]">
-                        <div>
-                          <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#B47A5E]">
-                              {card.label}
-                            </span>
-                            <Icon className="h-4 w-4 text-[#B47A5E]" strokeWidth={1.5} />
+                      <SpotlightCard className="w-full border border-[#29231F]/20 bg-[#FAF3DF] p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B47A5E] hover:bg-[#FFFDF7]">
+                        <div className="flex h-full flex-col justify-between">
+                          <div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#B47A5E]">
+                                {card.label}
+                              </span>
+                              <Icon
+                                className="h-4 w-4 text-[#B47A5E] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
+                                strokeWidth={1.5}
+                              />
+                            </div>
+                            <h3 className="mt-3 font-serif text-2xl leading-snug text-[#29231F]">
+                              {card.title}
+                            </h3>
                           </div>
-                          <h3 className="mt-3 font-serif text-2xl leading-snug text-[#29231F]">
-                            {card.title}
-                          </h3>
+                          <p className="mt-3 text-xs sm:text-[13px] font-light leading-relaxed text-[#29231F]/75">
+                            {card.detail}
+                          </p>
                         </div>
-                        <p className="mt-3 text-xs sm:text-[13px] font-light leading-relaxed text-[#29231F]/75">
-                          {card.detail}
-                        </p>
-                      </div>
+                      </SpotlightCard>
                     </EditorialReveal>
                   );
                 })}
@@ -274,12 +321,15 @@ export function AboutChapterView({ onNavigate }: AboutChapterViewProps) {
 
                   <div className="mt-4 flex flex-wrap gap-2">
                     {EXPERTISE_AREAS.map((skill) => (
-                      <span
+                      <motion.span
                         key={skill.id}
-                        className="border border-[#C9AE82]/35 bg-[#211C19]/70 px-3 py-1.5 text-[11px] font-light text-[#F7EED3]/90"
+                        whileHover={{ y: -2, scale: 1.03 }}
+                        transition={{ duration: 0.2 }}
+                        onClick={() => onNavigate('expertise')}
+                        className="cursor-pointer border border-[#C9AE82]/35 bg-[#211C19]/70 px-3 py-1.5 text-[11px] font-light text-[#F7EED3]/90 transition-colors hover:border-[#C9AE82] hover:bg-[#C9AE82]/15 hover:text-[#FFFDF9]"
                       >
                         {skill.title}
-                      </span>
+                      </motion.span>
                     ))}
                   </div>
                 </div>
@@ -312,20 +362,23 @@ export function AboutChapterView({ onNavigate }: AboutChapterViewProps) {
             {CREATIVE_INTERESTS.map((interest, idx) => (
               <figure key={interest.id} className="group">
                 <ImageReveal delay={0.08 * idx}>
-                  <div
-                    data-cursor="image"
-                    className="border border-[#C9AE82]/35 bg-[#211C19] p-2.5 transition-all duration-500 group-hover:border-[#C9AE82]"
-                  >
-                    <div className="aspect-[3/4] overflow-hidden bg-[#1A1613]">
-                      <img
-                        src={interest.image}
-                        alt={interest.imageAlt}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
-                      />
+                  <TiltCard intensity={4}>
+                    <div
+                      data-cursor="image"
+                      className="relative overflow-hidden border border-[#C9AE82]/35 bg-[#211C19] p-2.5 transition-all duration-500 group-hover:border-[#C9AE82]"
+                    >
+                      <FoilSweep light />
+                      <div className="aspect-[3/4] overflow-hidden bg-[#1A1613]">
+                        <img
+                          src={interest.image}
+                          alt={interest.imageAlt}
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                        />
+                      </div>
                     </div>
-                  </div>
+                  </TiltCard>
                 </ImageReveal>
-                <figcaption className="mt-4 flex items-baseline gap-3 border-t border-[#C9AE82]/30 pt-3">
+                <figcaption className="mt-4 flex items-baseline gap-3 border-t border-[#C9AE82]/30 pt-3 transition-colors group-hover:border-[#C9AE82]">
                   <span className="font-serif text-base italic text-[#C9AE82]">
                     {interest.index}
                   </span>

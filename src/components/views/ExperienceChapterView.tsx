@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { EXPERIENCES, TabId } from '../../data/portfolio';
 import { EDITORIAL_EASE } from '../Reveal';
 import { ExperienceStageMedia } from '../ExperienceStageMedia';
+import { FoilSweep } from '../LuxuryEffects';
 import { ChapterPager } from './ChapterPager';
 
 interface ExperienceChapterViewProps {
@@ -49,7 +50,7 @@ export function ExperienceChapterView({ onNavigate }: ExperienceChapterViewProps
           </p>
         </motion.div>
 
-        {/* Interactive Chapter Selector Tabs */}
+        {/* Interactive Chapter Selector Tabs with Gliding Gold Active Border */}
         <div className="mb-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {EXPERIENCES.map((exp, idx) => {
             const active = idx === selectedIndex;
@@ -58,13 +59,21 @@ export function ExperienceChapterView({ onNavigate }: ExperienceChapterViewProps
                 key={exp.id}
                 type="button"
                 onClick={() => setSelectedIndex(idx)}
-                className={`group cursor-pointer border p-5 text-left transition-all duration-300 ${
+                className={`group relative cursor-pointer overflow-hidden border p-5 text-left transition-all duration-300 ${
                   active
-                    ? 'border-[#C9AE82] bg-[#2D2520] shadow-[0_14px_40px_rgba(0,0,0,0.28)]'
+                    ? 'border-transparent bg-[#2D2520] shadow-[0_14px_40px_rgba(0,0,0,0.32)]'
                     : 'border-[#B69A70]/25 bg-[#26201C]/70 hover:border-[#B69A70]/60 hover:bg-[#2B241F]'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2">
+                <FoilSweep light />
+                {active && (
+                  <motion.span
+                    layoutId="expSelectorGlow"
+                    transition={{ type: 'spring', stiffness: 300, damping: 28 }}
+                    className="pointer-events-none absolute inset-0 border border-[#C9AE82]"
+                  />
+                )}
+                <div className="relative z-10 flex items-center justify-between gap-2">
                   <span className="font-serif text-lg italic text-[#C9AE82]">{exp.numeral}</span>
                   {exp.badge ? (
                     <span className="border border-[#C9AE82]/50 bg-[#C9AE82]/10 px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] text-[#C9AE82]">
@@ -78,8 +87,10 @@ export function ExperienceChapterView({ onNavigate }: ExperienceChapterViewProps
                     />
                   )}
                 </div>
-                <p className="mt-3 font-serif text-xl leading-snug text-[#FFFDF9]">{exp.title}</p>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-[#D5C4AE]/70">
+                <p className="relative z-10 mt-3 font-serif text-xl leading-snug text-[#FFFDF9]">
+                  {exp.title}
+                </p>
+                <p className="relative z-10 mt-1 text-[10px] uppercase tracking-[0.2em] text-[#D5C4AE]/70">
                   {exp.role}
                 </p>
               </button>
@@ -129,13 +140,16 @@ export function ExperienceChapterView({ onNavigate }: ExperienceChapterViewProps
 
               <ul className="space-y-3">
                 {current.responsibilities.map((item, idx) => (
-                  <li
-                    key={idx}
+                  <motion.li
+                    key={`${current.id}-${idx}`}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.4, delay: 0.08 + idx * 0.06, ease: EDITORIAL_EASE }}
                     className="flex items-start gap-3.5 text-[15px] font-light leading-relaxed text-[#F8F5EF]/85"
                   >
                     <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#C9AE82]" />
                     <span>{item}</span>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
             </div>

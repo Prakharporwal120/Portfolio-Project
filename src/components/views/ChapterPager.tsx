@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { TabId } from '../../data/portfolio';
+import { Magnetic } from '../LuxuryEffects';
 
 interface ChapterPagerProps {
   nextTab: TabId;
@@ -39,21 +40,23 @@ export function ChapterPager({
           <span>Back to Full Portfolio</span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => onNavigate(nextTab)}
-          className={`group inline-flex cursor-pointer items-center gap-3 border px-6 py-3.5 text-xs uppercase tracking-[0.22em] transition-all duration-300 ${
-            dark
-              ? 'border-[#B69A70]/60 text-[#E8DCCB] hover:border-[#B69A70] hover:bg-[#B69A70]/15'
-              : 'border-[#29231F]/30 text-[#29231F] hover:border-[#29231F] hover:bg-[#E8DCCB]/45'
-          }`}
-        >
-          <span>Next: {nextLabel}</span>
-          <ArrowRight
-            className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-            strokeWidth={1.4}
-          />
-        </button>
+        <Magnetic strength={0.18}>
+          <button
+            type="button"
+            onClick={() => onNavigate(nextTab)}
+            className={`group inline-flex cursor-pointer items-center gap-3 border px-6 py-3.5 text-xs uppercase tracking-[0.22em] transition-all duration-300 ${
+              dark
+                ? 'border-[#B69A70]/60 text-[#E8DCCB] hover:border-[#B69A70] hover:bg-[#B69A70]/15'
+                : 'border-[#29231F]/30 text-[#29231F] hover:border-[#29231F] hover:bg-[#E8DCCB]/45'
+            }`}
+          >
+            <span>Next: {nextLabel}</span>
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+              strokeWidth={1.4}
+            />
+          </button>
+        </Magnetic>
       </div>
     </div>
   );

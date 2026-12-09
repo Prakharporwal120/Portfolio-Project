@@ -3,6 +3,7 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
+  useReducedMotion,
   useScroll,
   useSpring,
 } from 'framer-motion';
@@ -110,6 +111,116 @@ export function LuxuryCursor() {
 }
 
 /**
+ * Delicate floating ambient candlelit bokeh motes across the viewport.
+ */
+const DUST_MOTES = [
+  { left: '8%', top: '18%', size: 5, duration: 14, delay: 0 },
+  { left: '22%', top: '65%', size: 4, duration: 18, delay: 2 },
+  { left: '38%', top: '32%', size: 6, duration: 16, delay: 4 },
+  { left: '54%', top: '78%', size: 4, duration: 15, delay: 1 },
+  { left: '68%', top: '24%', size: 5, duration: 19, delay: 3 },
+  { left: '82%', top: '58%', size: 6, duration: 17, delay: 5 },
+  { left: '91%', top: '16%', size: 4, duration: 13, delay: 2.5 },
+  { left: '14%', top: '86%', size: 5, duration: 20, delay: 1.5 },
+];
+
+export function AmbientGoldDust({ isDarkTheme = false }: { isDarkTheme?: boolean }) {
+  const reduced = useReducedMotion();
+  if (reduced) return null;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-[5] overflow-hidden"
+    >
+      {DUST_MOTES.map((mote, i) => (
+        <motion.span
+          key={i}
+          style={{
+            left: mote.left,
+            top: mote.top,
+            width: mote.size,
+            height: mote.size,
+          }}
+          animate={{
+            y: [0, -28, 12, 0],
+            x: [0, 14, -10, 0],
+            opacity: isDarkTheme ? [0.18, 0.48, 0.22, 0.18] : [0.14, 0.36, 0.18, 0.14],
+            scale: [1, 1.35, 0.9, 1],
+          }}
+          transition={{
+            duration: mote.duration,
+            delay: mote.delay,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+          className={`absolute rounded-full blur-[1px] ${
+            isDarkTheme ? 'bg-[#C9AE82]' : 'bg-[#B47A5E]'
+          }`}
+        />
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Magnetic pointer pull wrapper for buttons and primary editorial links.
+ */
+interface MagneticProps {
+  children: ReactNode;
+  className?: string;
+  strength?: number;
+}
+
+export function Magnetic({ children, className = '', strength = 0.24 }: MagneticProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const x = useSpring(0, { stiffness: 260, damping: 20 });
+  const y = useSpring(0, { stiffness: 260, damping: 20 });
+
+  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (reduced) return;
+    const rect = ref.current?.getBoundingClientRect();
+    if (!rect) return;
+    const dx = e.clientX - (rect.left + rect.width / 2);
+    const dy = e.clientY - (rect.top + rect.height / 2);
+    x.set(dx * strength);
+    y.set(dy * strength);
+  };
+
+  const onLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <motion.div
+      ref={ref}
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+      style={{ x, y }}
+      className={`inline-block ${className}`}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Diagonal champagne foil shimmer sweep inside any `group` relative container.
+ */
+export function FoilSweep({ light = false }: { light?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 z-20 -translate-x-full bg-gradient-to-r from-transparent ${
+        light ? 'via-[#FFFDF9]/25' : 'via-[#E8DCCB]/35'
+      } to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-full`}
+    />
+  );
+}
+
+/**
  * Whisper-quiet couture editorial ribbon between Hero and About.
  */
 const MARQUEE_TOPICS = [
@@ -156,7 +267,7 @@ export function SpotlightCard({ children, className = '' }: SpotlightCardProps) 
   const mouseX = useMotionValue(-200);
   const mouseY = useMotionValue(-200);
 
-  const background = useMotionTemplate`radial-gradient(320px circle at ${mouseX}px ${mouseY}px, rgba(182, 154, 112, 0.13), transparent 75%)`;
+  const background = useMotionTemplate`radial-gradient(320px circle at ${mouseX}px ${mouseY}px, rgba(180, 122, 94, 0.14), transparent 75%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = cardRef.current?.getBoundingClientRect();
@@ -180,10 +291,10 @@ export function SpotlightCard({ children, className = '' }: SpotlightCardProps) 
         style={{ background }}
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
       />
-      {/* Delicate gold corner brackets on hover */}
-      <span className="pointer-events-none absolute top-2.5 left-2.5 h-3 w-3 border-t border-l border-[#B69A70] opacity-0 transition-all duration-500 group-hover:opacity-100" />
-      <span className="pointer-events-none absolute bottom-2.5 right-2.5 h-3 w-3 border-b border-r border-[#B69A70] opacity-0 transition-all duration-500 group-hover:opacity-100" />
-      <div className="relative z-10">{children}</div>
+      {/* Delicate corner brackets on hover */}
+      <span className="pointer-events-none absolute top-2.5 left-2.5 h-3 w-3 border-t border-l border-[#B47A5E] opacity-0 transition-all duration-500 group-hover:opacity-100" />
+      <span className="pointer-events-none absolute bottom-2.5 right-2.5 h-3 w-3 border-b border-r border-[#B47A5E] opacity-0 transition-all duration-500 group-hover:opacity-100" />
+      <div className="relative z-10 h-full">{children}</div>
     </div>
   );
 }
@@ -194,20 +305,23 @@ export function SpotlightCard({ children, className = '' }: SpotlightCardProps) 
 interface TiltCardProps {
   children: ReactNode;
   className?: string;
+  intensity?: number;
 }
 
-export function TiltCard({ children, className = '' }: TiltCardProps) {
+export function TiltCard({ children, className = '', intensity = 5.5 }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
   const rotateX = useSpring(0, { stiffness: 180, damping: 22 });
   const rotateY = useSpring(0, { stiffness: 180, damping: 22 });
 
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (reduced) return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    rotateX.set(-py * 5.5);
-    rotateY.set(px * 5.5);
+    rotateX.set(-py * intensity);
+    rotateY.set(px * intensity);
   };
 
   const onLeave = () => {

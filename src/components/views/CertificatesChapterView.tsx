@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Award } from 'lucide-react';
 import { CERTIFICATES, TabId } from '../../data/portfolio';
 import { EDITORIAL_EASE } from '../Reveal';
-import { TiltCard } from '../LuxuryEffects';
+import { FoilSweep, TiltCard } from '../LuxuryEffects';
 import { ChapterPager } from './ChapterPager';
 
 interface CertificatesChapterViewProps {
@@ -52,8 +52,9 @@ export function CertificatesChapterView({ onNavigate }: CertificatesChapterViewP
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-            className="mb-12 border border-[#29231F]/20 bg-[#FAF3DF] p-3 sm:p-5 shadow-[0_28px_70px_rgba(41,35,31,0.09)]"
+            className="group relative mb-12 overflow-hidden border border-[#29231F]/20 bg-[#FAF3DF] p-3 sm:p-5 shadow-[0_28px_70px_rgba(41,35,31,0.09)]"
           >
+            <FoilSweep />
             <div className="relative flex flex-col items-center justify-center border border-[#29231F]/15 bg-[#F7EED3]/65 px-6 py-14 text-center sm:px-14 sm:py-20">
               {/* Filigree Corner Brackets */}
               <span className="pointer-events-none absolute top-4 left-4 h-6 w-6 border-t border-l border-[#B47A5E]" />
@@ -61,9 +62,14 @@ export function CertificatesChapterView({ onNavigate }: CertificatesChapterViewP
               <span className="pointer-events-none absolute bottom-4 left-4 h-6 w-6 border-b border-l border-[#B47A5E]" />
               <span className="pointer-events-none absolute bottom-4 right-4 h-6 w-6 border-b border-r border-[#B47A5E]" />
 
-              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-[#29231F]/20 bg-[#29231F] text-[#F7EED3]">
+              <motion.div
+                initial={{ rotate: -15, scale: 0.9 }}
+                animate={{ rotate: 0, scale: 1 }}
+                transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
+                className="mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-[#29231F]/20 bg-[#29231F] text-[#F7EED3] transition-transform duration-500 group-hover:scale-110"
+              >
                 <Award className="h-6 w-6" strokeWidth={1.3} />
-              </div>
+              </motion.div>
 
               <span className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#B47A5E]">
                 Folio No. {selectedCert.index} · Bhuvi Porwal
@@ -102,12 +108,13 @@ export function CertificatesChapterView({ onNavigate }: CertificatesChapterViewP
                   }`}
                 >
                   <div
-                    className={`flex h-full w-full flex-col justify-between border px-6 py-8 ${
+                    className={`relative flex h-full w-full flex-col justify-between overflow-hidden border px-6 py-8 ${
                       active
                         ? 'border-[#C9AE82]/35 bg-[#29231F]'
                         : 'border-[#29231F]/12 bg-[#FAF3DF]'
                     }`}
                   >
+                    <FoilSweep light={active} />
                     <div>
                       <div className="flex items-center justify-between">
                         <span
