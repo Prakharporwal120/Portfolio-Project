@@ -111,17 +111,17 @@ export function LuxuryCursor() {
 }
 
 /**
- * Delicate floating ambient candlelit bokeh motes across the viewport.
+ * Delicate floating ambient candlelit bokeh motes across mobile and desktop viewports.
  */
 const DUST_MOTES = [
-  { left: '8%', top: '18%', size: 5, duration: 14, delay: 0 },
-  { left: '22%', top: '65%', size: 4, duration: 18, delay: 2 },
-  { left: '38%', top: '32%', size: 6, duration: 16, delay: 4 },
-  { left: '54%', top: '78%', size: 4, duration: 15, delay: 1 },
-  { left: '68%', top: '24%', size: 5, duration: 19, delay: 3 },
-  { left: '82%', top: '58%', size: 6, duration: 17, delay: 5 },
-  { left: '91%', top: '16%', size: 4, duration: 13, delay: 2.5 },
-  { left: '14%', top: '86%', size: 5, duration: 20, delay: 1.5 },
+  { left: '8%', top: '18%', size: 6, duration: 12, delay: 0 },
+  { left: '22%', top: '65%', size: 5, duration: 16, delay: 1.5 },
+  { left: '38%', top: '32%', size: 6, duration: 14, delay: 3 },
+  { left: '54%', top: '78%', size: 5, duration: 13, delay: 0.8 },
+  { left: '68%', top: '24%', size: 6, duration: 17, delay: 2.2 },
+  { left: '82%', top: '58%', size: 6, duration: 15, delay: 4 },
+  { left: '90%', top: '16%', size: 5, duration: 12, delay: 2 },
+  { left: '14%', top: '86%', size: 6, duration: 18, delay: 1 },
 ];
 
 export function AmbientGoldDust({ isDarkTheme = false }: { isDarkTheme?: boolean }) {
@@ -143,9 +143,9 @@ export function AmbientGoldDust({ isDarkTheme = false }: { isDarkTheme?: boolean
             height: mote.size,
           }}
           animate={{
-            y: [0, -28, 12, 0],
+            y: [0, -26, 12, 0],
             x: [0, 14, -10, 0],
-            opacity: isDarkTheme ? [0.18, 0.48, 0.22, 0.18] : [0.14, 0.36, 0.18, 0.14],
+            opacity: isDarkTheme ? [0.22, 0.55, 0.25, 0.22] : [0.2, 0.45, 0.22, 0.2],
             scale: [1, 1.35, 0.9, 1],
           }}
           transition={{
@@ -164,7 +164,7 @@ export function AmbientGoldDust({ isDarkTheme = false }: { isDarkTheme?: boolean
 }
 
 /**
- * Magnetic pointer pull wrapper for buttons and primary editorial links.
+ * Magnetic pointer pull wrapper for desktop + tactile spring press for mobile touch.
  */
 interface MagneticProps {
   children: ReactNode;
@@ -198,6 +198,7 @@ export function Magnetic({ children, className = '', strength = 0.24 }: Magnetic
       ref={ref}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
+      whileTap={reduced ? undefined : { scale: 0.96 }}
       style={{ x, y }}
       className={`inline-block ${className}`}
     >
@@ -207,16 +208,32 @@ export function Magnetic({ children, className = '', strength = 0.24 }: Magnetic
 }
 
 /**
- * Diagonal champagne foil shimmer sweep inside any `group` relative container.
+ * Diagonal champagne foil shimmer sweep: triggers on hover on desktop AND automatically
+ * sweeps once as each element scrolls into view on mobile/tablet touch screens.
  */
 export function FoilSweep({ light = false }: { light?: boolean }) {
+  const reduced = useReducedMotion();
+  const gradientClass = light ? 'via-[#FFFDF9]/30' : 'via-[#E8DCCB]/40';
+
   return (
-    <span
-      aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 z-20 -translate-x-full bg-gradient-to-r from-transparent ${
-        light ? 'via-[#FFFDF9]/25' : 'via-[#E8DCCB]/35'
-      } to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-full`}
-    />
+    <>
+      {/* Desktop hover shimmer */}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 z-20 hidden md:block -translate-x-full bg-gradient-to-r from-transparent ${gradientClass} to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-full`}
+      />
+      {/* Mobile / Touch scroll-into-view shimmer */}
+      {!reduced && (
+        <motion.span
+          aria-hidden="true"
+          initial={{ x: '-110%' }}
+          whileInView={{ x: '120%' }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 1.15, delay: 0.15, ease: 'easeOut' }}
+          className={`pointer-events-none absolute inset-0 z-20 md:hidden bg-gradient-to-r from-transparent ${gradientClass} to-transparent`}
+        />
+      )}
+    </>
   );
 }
 
@@ -255,7 +272,7 @@ export function EditorialMarquee() {
 }
 
 /**
- * Cursor-following radial champagne spotlight card with animated corner hairlines.
+ * Cursor-following AND touch-tap radial champagne spotlight card with animated corner hairlines.
  */
 interface SpotlightCardProps {
   children: ReactNode;
@@ -264,10 +281,11 @@ interface SpotlightCardProps {
 
 export function SpotlightCard({ children, className = '' }: SpotlightCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const [touchActive, setTouchActive] = useState(false);
   const mouseX = useMotionValue(-200);
   const mouseY = useMotionValue(-200);
 
-  const background = useMotionTemplate`radial-gradient(320px circle at ${mouseX}px ${mouseY}px, rgba(180, 122, 94, 0.14), transparent 75%)`;
+  const background = useMotionTemplate`radial-gradient(300px circle at ${mouseX}px ${mouseY}px, rgba(180, 122, 94, 0.18), transparent 75%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = cardRef.current?.getBoundingClientRect();
@@ -276,31 +294,54 @@ export function SpotlightCard({ children, className = '' }: SpotlightCardProps) 
     mouseY.set(e.clientY - rect.top);
   };
 
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const rect = cardRef.current?.getBoundingClientRect();
+    const touch = e.touches[0];
+    if (!rect || !touch) return;
+    mouseX.set(touch.clientX - rect.left);
+    mouseY.set(touch.clientY - rect.top);
+    setTouchActive(true);
+    setTimeout(() => setTouchActive(false), 600);
+  };
+
   return (
-    <div
+    <motion.div
       ref={cardRef}
       onMouseMove={handleMouseMove}
+      onTouchStart={handleTouchStart}
       onMouseLeave={() => {
         mouseX.set(-200);
         mouseY.set(-200);
       }}
+      whileTap={{ scale: 0.985 }}
+      transition={{ duration: 0.18 }}
       className={`group relative overflow-hidden ${className}`}
     >
       <motion.div
         aria-hidden="true"
         style={{ background }}
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+          touchActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+        }`}
       />
-      {/* Delicate corner brackets on hover */}
-      <span className="pointer-events-none absolute top-2.5 left-2.5 h-3 w-3 border-t border-l border-[#B47A5E] opacity-0 transition-all duration-500 group-hover:opacity-100" />
-      <span className="pointer-events-none absolute bottom-2.5 right-2.5 h-3 w-3 border-b border-r border-[#B47A5E] opacity-0 transition-all duration-500 group-hover:opacity-100" />
+      {/* Delicate corner brackets: subtle on mobile, full on hover/tap */}
+      <span
+        className={`pointer-events-none absolute top-2.5 left-2.5 h-3 w-3 border-t border-l border-[#B47A5E] transition-all duration-500 ${
+          touchActive ? 'opacity-100' : 'opacity-40 md:opacity-0 md:group-hover:opacity-100'
+        }`}
+      />
+      <span
+        className={`pointer-events-none absolute bottom-2.5 right-2.5 h-3 w-3 border-b border-r border-[#B47A5E] transition-all duration-500 ${
+          touchActive ? 'opacity-100' : 'opacity-40 md:opacity-0 md:group-hover:opacity-100'
+        }`}
+      />
       <div className="relative z-10 h-full">{children}</div>
-    </div>
+    </motion.div>
   );
 }
 
 /**
- * Subtle 3D interactive micro-tilt wrapper for certificate/editorial cards.
+ * Subtle 3D interactive micro-tilt on desktop + tactile press & gentle scroll settle on mobile.
  */
 interface TiltCardProps {
   children: ReactNode;
@@ -335,6 +376,7 @@ export function TiltCard({ children, className = '', intensity = 5.5 }: TiltCard
         ref={ref}
         onMouseMove={onMove}
         onMouseLeave={onLeave}
+        whileTap={reduced ? undefined : { scale: 0.985 }}
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
         className="h-full"
       >

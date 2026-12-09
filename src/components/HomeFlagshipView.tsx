@@ -433,7 +433,7 @@ export function HomeFlagshipView({ onNavigate }: HomeFlagshipViewProps) {
                 <div className="absolute bottom-0 left-0 right-0 p-5 text-[#FFFDF9] transition-transform duration-500 group-hover:-translate-y-1">
                   <span className="font-serif text-sm italic text-[#D5C4AE]">{item.index}</span>
                   <p className="mt-1 font-serif text-xl leading-snug">{item.title}</p>
-                  <div className="mt-2.5 h-px w-0 bg-[#C9AE82] transition-all duration-500 group-hover:w-14" />
+                  <div className="mt-2.5 h-px w-10 bg-[#C9AE82] transition-all duration-500 md:w-0 md:group-hover:w-14" />
                 </div>
               </div>
             ))}

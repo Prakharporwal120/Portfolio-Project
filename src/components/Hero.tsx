@@ -173,12 +173,12 @@ export function Hero({ onNavigate }: HeroProps) {
           className="relative lg:col-span-6 xl:col-span-6"
         >
           <div className="relative mx-auto max-w-xl lg:max-w-none">
-            {/* Rotating Editorial Seal Badge (Desktop / Tablet) */}
+            {/* Rotating Editorial Seal Badge (Mobile + Desktop) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-9 -right-7 z-20 hidden sm:flex h-24 w-24 items-center justify-center rounded-full border border-[#29231F]/20 bg-[#FAF3DF]/95 backdrop-blur-sm shadow-[0_10px_30px_rgba(41,35,31,0.07)]"
+              className="pointer-events-none absolute -top-6 -right-2 z-20 flex h-18 w-18 items-center justify-center rounded-full border border-[#29231F]/20 bg-[#FAF3DF]/95 backdrop-blur-sm shadow-[0_10px_30px_rgba(41,35,31,0.07)] sm:-top-9 sm:-right-7 sm:h-24 sm:w-24"
             >
-              <svg viewBox="0 0 100 100" className="animate-slow-spin h-20 w-20 text-[#B47A5E]">
+              <svg viewBox="0 0 100 100" className="animate-slow-spin h-16 w-16 text-[#B47A5E] sm:h-20 sm:w-20">
                 <defs>
                   <path
                     id="sealCircle"

@@ -27,8 +27,9 @@ export function ExperienceStageMedia({
               key={photo.src}
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
+              whileTap={{ scale: 0.97 }}
               transition={{ duration: 0.55, delay: idx * 0.08 }}
-              className={`group/panel relative h-full w-full overflow-hidden border border-[#B69A70]/35 bg-[#1B1714] transition-all duration-500 group-hover/grid:opacity-70 hover:!opacity-100 hover:border-[#C9AE82] hover:shadow-[0_10px_30px_rgba(0,0,0,0.45)] ${
+              className={`group/panel relative h-full w-full overflow-hidden border border-[#B69A70]/35 bg-[#1B1714] transition-all duration-500 group-hover/grid:opacity-70 hover:!opacity-100 hover:border-[#C9AE82] active:border-[#C9AE82] hover:shadow-[0_10px_30px_rgba(0,0,0,0.45)] ${
                 idx === 1 ? 'ring-1 ring-[#C9AE82]/35' : ''
               }`}
             >

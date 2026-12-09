@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowUpRight, Compass, GraduationCap, Palette, Sparkles } from 'lucide-react';
 import {
   ABOUT_PARAGRAPHS,
@@ -47,6 +47,13 @@ const RESUME_HIGHLIGHTS = [
  */
 export function AboutChapterView({ onNavigate }: AboutChapterViewProps) {
   const posterRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: posterRef,
+    offset: ['start start', 'end start'],
+  });
+  const scrollBgY = useTransform(scrollYProgress, [0, 1], ['0px', '36px']);
+  const scrollPortraitY = useTransform(scrollYProgress, [0, 1], ['0px', '-22px']);
+
   const bgShiftX = useSpring(0, { stiffness: 120, damping: 24 });
   const bgShiftY = useSpring(0, { stiffness: 120, damping: 24 });
   const fgShiftX = useSpring(0, { stiffness: 140, damping: 22 });
@@ -99,7 +106,10 @@ export function AboutChapterView({ onNavigate }: AboutChapterViewProps) {
           </motion.p>
 
           {/* Monumental Display Headline + Flowing Script Overlay */}
-          <div className="relative mt-2 flex w-full flex-col items-center justify-center select-none">
+          <motion.div
+            style={{ y: scrollBgY }}
+            className="relative mt-2 flex w-full flex-col items-center justify-center select-none"
+          >
             <motion.h1
               style={{ x: bgShiftX, y: bgShiftY }}
               initial={{ opacity: 0, y: 24, scale: 0.97 }}
@@ -128,13 +138,13 @@ export function AboutChapterView({ onNavigate }: AboutChapterViewProps) {
               </span>
             </motion.div>
 
-            {/* Delicate Pen Flourish SVG */}
+            {/* Delicate Pen Flourish SVG (Mobile + Desktop) */}
             <motion.svg
               initial={{ opacity: 0, pathLength: 0 }}
               animate={{ opacity: 0.9, pathLength: 1 }}
               transition={{ duration: 1.2, delay: 0.4, ease: EDITORIAL_EASE }}
               viewBox="0 0 180 60"
-              className="pointer-events-none absolute right-[4%] top-[44%] z-10 hidden h-14 w-32 text-[#B47A5E] md:block lg:right-[7%]"
+              className="pointer-events-none absolute right-[1%] top-[46%] z-10 h-10 w-20 text-[#B47A5E] sm:right-[4%] sm:top-[44%] sm:h-14 sm:w-32 lg:right-[7%]"
               fill="none"
             >
               <path
@@ -145,11 +155,11 @@ export function AboutChapterView({ onNavigate }: AboutChapterViewProps) {
               />
               <path d="M162 10 L 172 8 L 169 18 Z" fill="currentColor" opacity="0.85" />
             </motion.svg>
-          </div>
+          </motion.div>
 
           {/* Center Arched Portrait Rising Over Espresso Curves */}
           <motion.div
-            style={{ x: fgShiftX }}
+            style={{ x: fgShiftX, y: scrollPortraitY }}
             initial={{ opacity: 0, y: 36 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.95, delay: 0.22, ease: EDITORIAL_EASE }}
