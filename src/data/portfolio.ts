@@ -311,21 +311,21 @@ export const CREATIVE_INTERESTS: CreativeInterest[] = [
     index: '01',
     title: 'Cooking and experimenting with cuisines.',
     image: '/images/interest-cooking.jpg',
-    imageAlt: 'Artisanal culinary plating with warm spices, ceramics, and linen in soft morning light',
+    imageAlt: 'Culinary spices, turmeric, cinnamon sticks, garlic, and fresh rosemary on a wooden board',
   },
   {
     id: 'painting',
     index: '02',
     title: 'Painting and creative art forms.',
     image: '/images/interest-painting.jpg',
-    imageAlt: 'Sunlit creative atelier featuring an abstract linen canvas in ivory, sand, and espresso tones',
+    imageAlt: 'Artist paint palette, palette knife, brushes, and canvas in an outdoor studio',
   },
   {
     id: 'environments',
     index: '03',
     title: 'Exploring diverse event environments.',
     image: '/images/interest-venues.jpg',
-    imageAlt: 'Grand heritage sandstone courtyard and open-air pavilion illuminated at golden hour',
+    imageAlt: 'Grand luxury banquet hall featuring crystal chandeliers, gold chairs, and cream table linens',
   },
 ];
 

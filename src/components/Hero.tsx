@@ -206,7 +206,7 @@ export function Hero({ onNavigate }: HeroProps) {
                 <motion.img
                   style={{ y: imageY, scale: imageScale }}
                   src="/images/hero-wedding.jpg"
-                  alt="Candlelit luxury Indian wedding setup with ivory drapes, white roses, and champagne gold accents"
+                  alt="Candlelit luxury wedding reception tablescape with white roses, crystal glassware, and glowing taper candles"
                   className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-[1.03]"
                 />
                 {/* Warm editorial vignette */}
