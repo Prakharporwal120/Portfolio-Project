@@ -51,7 +51,7 @@ export function ExperienceChapterView({ onNavigate }: ExperienceChapterViewProps
         </motion.div>
 
         {/* Interactive Chapter Selector Tabs with Gliding Gold Active Border */}
-        <div className="mb-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mb-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {EXPERIENCES.map((exp, idx) => {
             const active = idx === selectedIndex;
             return (

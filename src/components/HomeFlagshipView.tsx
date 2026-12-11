@@ -49,7 +49,7 @@ const CHAPTER_DIRECTORY: Array<{
     title: 'Experience & Execution',
     themeTag: 'Work & Events',
     teaser:
-      'Infinity Eventz Internship, Weddings, Hariharan Ji’s Live Concert, Cultural Conclaves, and Corporate Expos.',
+      'Infinity Eventz Internship, Weddings, Hariharan Ji’s Live Concert, Halloween: Haunted Hallways, Cultural Conclaves, and Corporate Expos.',
     toneClass: 'bg-[#211C19] text-[#FFFDF9] border-[#B69A70]/50',
   },
   {
@@ -65,7 +65,7 @@ const CHAPTER_DIRECTORY: Array<{
     num: '04',
     title: 'Certifications & Folios',
     themeTag: 'Credentials',
-    teaser: 'Global Film Festival, Global Journalism Fest, and Concert participation.',
+    teaser: 'Certificate of Appreciation — Soul India: Hariharan Live in Concert.',
     toneClass: 'bg-[#FAF3DF] text-[#29231F] border-[#29231F]/20',
   },
 ];
@@ -166,7 +166,9 @@ export function HomeFlagshipView({ onNavigate }: HomeFlagshipViewProps) {
                       Recognition
                     </span>
                     <p className="mt-1 font-serif text-xl text-[#29231F]">
-                      {CERTIFICATES.length} Event Folios
+                      {CERTIFICATES.length === 1
+                        ? '1 Event Folio'
+                        : `${CERTIFICATES.length} Event Folios`}
                     </p>
                   </div>
                 </div>
@@ -210,7 +212,7 @@ export function HomeFlagshipView({ onNavigate }: HomeFlagshipViewProps) {
                 </span>
               </div>
               <h2 className="font-serif text-4xl font-normal text-[#FFFDF9] sm:text-5xl lg:text-6xl">
-                Five Worlds of{' '}
+                Six Worlds of{' '}
                 <span className="italic font-light text-[#C9AE82]">Execution</span>
               </h2>
             </div>
@@ -218,7 +220,8 @@ export function HomeFlagshipView({ onNavigate }: HomeFlagshipViewProps) {
             {/* Lookbook Controls */}
             <div className="flex items-center gap-4">
               <span className="font-serif text-lg italic text-[#D5C4AE]">
-                0{lookbookIndex + 1} / 0{EXPERIENCES.length}
+                {String(lookbookIndex + 1).padStart(2, '0')} /{' '}
+                {String(EXPERIENCES.length).padStart(2, '0')}
               </span>
               <Magnetic strength={0.2}>
                 <button

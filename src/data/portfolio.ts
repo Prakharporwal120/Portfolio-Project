@@ -16,6 +16,7 @@ export interface NavItem {
 export interface ExperienceGalleryPhoto {
   src: string;
   alt: string;
+  fit?: 'cover' | 'contain';
 }
 
 export interface ExperienceItem {
@@ -63,6 +64,13 @@ export interface CertificateItem {
   index: string;
   eventTitle: string;
   credentialType: string;
+  image?: string;
+  imageAlt?: string;
+  role?: string;
+  organizer?: string;
+  association?: string;
+  venue?: string;
+  date?: string;
 }
 
 export const NAV_ITEMS: NavItem[] = [
@@ -172,6 +180,34 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Registration counters.',
       'Ushering.',
       'Visitor engagement.',
+    ],
+  },
+  {
+    id: 'halloween-haunted-hallways',
+    numeral: 'VI',
+    title: 'Halloween: Haunted Hallways',
+    role: 'Event Coordinator & Team Member',
+    badge: 'AAFT Event',
+    image: '/images/halloween-1.jpg',
+    imageAlt:
+      'Organizing team in themed Halloween costumes on stage at AAFT Halloween: Haunted Hallways',
+    gallery: [
+      {
+        src: '/images/halloween-1.jpg',
+        alt: 'Organizing team in themed Halloween costumes on stage at AAFT Halloween: Haunted Hallways',
+        fit: 'contain',
+      },
+      {
+        src: '/images/halloween-2.jpg',
+        alt: 'Event crew and participants celebrating together at Halloween: Haunted Hallways under dramatic stage lighting',
+        fit: 'contain',
+      },
+    ],
+    responsibilities: [
+      'Themed décor & haunted zone styling.',
+      'Stage & costume showcase coordination.',
+      'Lighting, props & atmosphere setup.',
+      'Crowd engagement & guest flow management.',
     ],
   },
 ];
@@ -331,22 +367,18 @@ export const CREATIVE_INTERESTS: CreativeInterest[] = [
 
 export const CERTIFICATES: CertificateItem[] = [
   {
-    id: 'global-film-fest',
+    id: 'soul-india-hariharan-concert',
     index: '01',
-    eventTitle: 'Global Film Festival',
-    credentialType: 'Certificate of Participation',
-  },
-  {
-    id: 'global-journalism-fest',
-    index: '02',
-    eventTitle: 'Global Journalism Fest',
-    credentialType: 'Certificate of Participation',
-  },
-  {
-    id: 'concert-participation',
-    index: '03',
-    eventTitle: 'Concert Event',
-    credentialType: 'Participation Certificate',
+    eventTitle: 'Soul India: Hariharan Live in Concert',
+    credentialType: 'Certificate of Appreciation',
+    role: 'Volunteer',
+    organizer: 'Help Artist India Foundation',
+    association: 'Asian Academy of Film and Television',
+    venue: 'Major Dhyan Chand National Stadium, New Delhi',
+    date: '30th November, 2024',
+    image: '/images/cert-hariharan-concert.jpg',
+    imageAlt:
+      'Certificate of Appreciation presented to Bhuvi as a volunteer for Soul India: Hariharan Live in Concert at Major Dhyan Chand National Stadium, New Delhi on 30th November, 2024',
   },
 ];
 

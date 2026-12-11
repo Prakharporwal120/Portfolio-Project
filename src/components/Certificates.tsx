@@ -25,7 +25,13 @@ export function Certificates() {
           </div>
         </EditorialReveal>
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div
+          className={
+            CERTIFICATES.length === 1
+              ? 'mx-auto max-w-2xl'
+              : 'grid grid-cols-1 gap-8 md:grid-cols-3'
+          }
+        >
           {CERTIFICATES.map((cert, idx) => (
             <EditorialReveal key={cert.id} delay={0.08 * idx} className="h-full">
               <TiltCard className="h-full">
