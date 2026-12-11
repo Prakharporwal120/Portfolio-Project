@@ -73,6 +73,19 @@ export interface CertificateItem {
   date?: string;
 }
 
+export interface HostedEventPoster {
+  id: string;
+  index: string;
+  title: string;
+  role: string;
+  presenter: string;
+  date: string;
+  venue: string;
+  poster: string;
+  posterAlt: string;
+  highlights: string[];
+}
+
 export const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home', href: '#home', subtitle: 'Flagship Portfolio' },
   { id: 'about', label: 'About', href: '#about', subtitle: 'The Curator' },
@@ -379,6 +392,55 @@ export const CERTIFICATES: CertificateItem[] = [
     image: '/images/cert-hariharan-concert.jpg',
     imageAlt:
       'Certificate of Appreciation presented to Bhuvi as a volunteer for Soul India: Hariharan Live in Concert at Major Dhyan Chand National Stadium, New Delhi on 30th November, 2024',
+  },
+];
+
+export const HOSTED_EVENTS: HostedEventPoster[] = [
+  {
+    id: 'the-mini-grub',
+    index: '01',
+    title: 'The Mini Grub',
+    role: 'Hosted & Conducted',
+    presenter: 'AAFT School of Advertising, Public Relations & Events (SOAPRE)',
+    date: '27th September',
+    venue: 'AAFT Campus, Sector 16, Noida',
+    poster: '/images/poster-mini-grub.jpg',
+    posterAlt:
+      'Official event poster for The Mini Grub presented by AAFT SOAPRE on 27th September at AAFT Campus, Sector 16, Noida',
+    highlights: ['Live Music', 'Food Bazar', 'Mingle & Munch', 'Pass Management'],
+  },
+  {
+    id: 'halloween-haunted-hallways',
+    index: '02',
+    title: 'Halloween: Haunted Hallways',
+    role: 'Hosted & Conducted',
+    presenter: 'AAFT School of Advertising, Public Relations & Events',
+    date: 'Tuesday, 4th November · 12:00 PM – 3:00 PM',
+    venue: 'Studio 1E, FC-14/15, Sector-16A, Noida Film City',
+    poster: '/images/poster-halloween-haunted-hallways.jpg',
+    posterAlt:
+      'Official event poster for Halloween: Haunted Hallways presented by AAFT School of Advertising Public Relations & Events at Studio 1E, Noida Film City',
+    highlights: ['Murder Mystery Hunt', 'Dance Performance', 'Food Stalls', 'Ramp Walk', 'DJ Night'],
+  },
+  {
+    id: '18th-global-film-festival',
+    index: '03',
+    title: '18th Global Film Festival Noida',
+    role: 'Hosted & Conducted',
+    presenter: 'International Film & Television Club (IFTC) · ICMEI · Marwah Studios · AAFT University',
+    date: '11th–13th December, 2025',
+    venue: 'Marwah Studios, Film City, Noida',
+    poster: '/images/poster-global-film-festival.jpg',
+    posterAlt:
+      'Official event poster for 18th Global Film Festival Noida from 11th to 13th December 2025 at Marwah Studios, Film City, Noida',
+    highlights: [
+      'Seminars & Workshops',
+      'Panel Discussions',
+      'Award Ceremonies',
+      'Film Screenings',
+      'Fashion Shows',
+      'Exhibitions',
+    ],
   },
 ];
 

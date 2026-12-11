@@ -65,7 +65,8 @@ const CHAPTER_DIRECTORY: Array<{
     num: '04',
     title: 'Certifications & Folios',
     themeTag: 'Credentials',
-    teaser: 'Certificate of Appreciation — Soul India: Hariharan Live in Concert.',
+    teaser:
+      'Certificate of Appreciation — Soul India: Hariharan Live in Concert, plus 3 hosted event showcases.',
     toneClass: 'bg-[#FAF3DF] text-[#29231F] border-[#29231F]/20',
   },
 ];
